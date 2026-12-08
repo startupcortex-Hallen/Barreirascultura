@@ -190,8 +190,9 @@ flutter build web --release --base-href /Barreirascultura/ \
 
 ## Publicação web (GitHub Pages)
 
-- URL pública: <https://startupcortex-hallen.github.io/Barreirascultura/>
+- URL de publicação: <https://startupcortex-hallen.github.io/Barreirascultura/>
 - Repositório: <https://github.com/startupcortex-Hallen/Barreirascultura>
+- O repositório é privado. O GitHub Pages para repositórios privados exige plano GitHub Pro/Team. Depois do upgrade, ative em **Settings → Pages → Build and deployment → GitHub Actions**.
 - Deploy automático em cada push para `main`, pelo workflow `.github/workflows/deploy.yml`.
 - O workflow roda `flutter analyze`, `flutter test`, compila web em release e publica `build/web` pelo método oficial do GitHub Pages.
 - O build usa `--base-href /Barreirascultura/`, gera `404.html` como fallback e usa as chaves públicas do Supabase via `--dart-define`.
