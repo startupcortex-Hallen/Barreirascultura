@@ -18,73 +18,89 @@ class BrandLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final logo = Container(
-      width: size,
-      height: size,
+    if (!showName) {
+      return Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(size * 0.28),
+          border: Border.all(
+            color: onBlue
+                ? Colors.white.withValues(alpha: 0.24)
+                : AppColors.primary.withValues(alpha: 0.2),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.brandBlue.withValues(alpha: 0.28),
+              blurRadius: 14,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Image.asset(
+          'assets/branding/logo.png',
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => Icon(
+            Icons.public_rounded,
+            color: onBlue ? AppColors.brandWhite : AppColors.brandBlue,
+          ),
+        ),
+      );
+    }
+
+    final wordmark = Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: size * 0.12,
+        vertical: size * 0.14,
+      ),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * 0.28),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(size * 0.18),
         border: Border.all(
           color: onBlue
-              ? Colors.white.withValues(alpha: 0.24)
-              : AppColors.primary.withValues(alpha: 0.2),
+              ? Colors.white.withValues(alpha: 0.4)
+              : AppColors.outline,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.brandBlue.withValues(alpha: 0.28),
-            blurRadius: 14,
-            offset: const Offset(0, 6),
+            color: AppColors.brandBlueDeep.withValues(alpha: 0.22),
+            blurRadius: 16,
+            offset: const Offset(0, 7),
           ),
         ],
       ),
-      clipBehavior: Clip.antiAlias,
       child: Image.asset(
-        'assets/branding/logo.png',
-        fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => Icon(
-          Icons.public_rounded,
-          color: onBlue ? AppColors.brandWhite : AppColors.brandBlue,
+        'assets/branding/logo_wordmark.png',
+        height: size * 0.68,
+        fit: BoxFit.contain,
+        errorBuilder: (_, _, _) => Text(
+          'BARREIRAS CULTURA',
+          style: TextStyle(
+            color: AppColors.brandBlueDeep,
+            fontSize: size * 0.12,
+            fontWeight: FontWeight.w900,
+            letterSpacing: 1.2,
+          ),
         ),
       ),
     );
-    if (!showName) return logo;
-    return Row(
+
+    if (!showTagline) return wordmark;
+
+    return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        logo,
-        const SizedBox(width: 10),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'BARREIRAS',
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 2.2,
-                    color: onBlue ? AppColors.brandWhite : AppColors.primaryText,
-                  ),
-            ),
-            Text(
-              'CULTURA',
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 4.8,
-                    color: onBlue
-                        ? const Color(0xFF90CAF9)
-                        : AppColors.brandGreenLight,
-                  ),
-            ),
-            if (showTagline)
-              Text(
-                'Acervo cultural vivo',
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: onBlue
-                          ? Colors.white70
-                          : AppColors.secondaryText,
-                      fontSize: 9,
-                    ),
-              ),
-          ],
+        wordmark,
+        SizedBox(height: size * 0.12),
+        Text(
+          'Acervo cultural vivo de Barreiras',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+            color: onBlue ? Colors.white70 : AppColors.secondaryText,
+            fontSize: 10,
+            letterSpacing: 0.6,
+          ),
         ),
       ],
     );

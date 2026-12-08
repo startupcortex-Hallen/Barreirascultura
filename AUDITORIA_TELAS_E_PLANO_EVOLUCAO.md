@@ -208,6 +208,16 @@ As imagens de artistas sem foto publica disponivel usam registros ja publicados 
 - Seis registros audiovisuais ligados ao teatro, incluindo reportagens da Mostra, a TV UESB, o videoclipe oficial Carranca e performances.
 - Fontes usadas: Prefeitura de Barreiras, Portal do Cerrado, site oficial da Mostra, A Tarde, Sesc Bahia e YouTube publico.
 
+### 5.7 Correcao global dos players de video
+
+- O player foi padronizado no componente unico `AppVideoPlayer`.
+- Diagnostico: no Android, o pacote do YouTube usa uma OverlayPortal na raiz da aplicacao para suportar tela cheia. Essa camada fica acima do conteudo da rota e podia atravessar a AppBar durante a rolagem.
+- Correcao: o player monitora a posicao do Scrollable e, quando cruza a area da barra fixa, remove a overlay da arvore e exibe a miniatura no lugar. Ao voltar a area visivel, o player e restaurado.
+- O componente tambem usa `ClipRect`, `ClipRRect`, `RepaintBoundary` e respeita o SafeArea da barra superior.
+- Telas auditadas: detalhe de midia, categoria, artista, entidade, projeto, espaco, evento/temporada e as secoes de acervo e episodios.
+- Nao havia players de WebView, video_player ou implementacoes duplicadas fora do componente padrao.
+- Testes no emulador: rolagem, player passando pela AppBar, retorno do player e tela cheia em paisagem/retorno.
+
 ## 6. Plano de melhoria
 
 ### Curto prazo (1 a 2 sprints)

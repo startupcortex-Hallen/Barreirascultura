@@ -23,8 +23,9 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AuthRepository authRepository =
-        AppConfig.demoMode ? DemoAuthRepository() : SupabaseAuthRepository();
+    final AuthRepository authRepository = AppConfig.demoMode
+        ? DemoAuthRepository()
+        : SupabaseAuthRepository();
     final CultureRepository cultureRepository = AppConfig.demoMode
         ? DemoCultureRepository()
         : SupabaseCultureRepository();
@@ -33,10 +34,8 @@ class App extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AuthProvider(authRepository)),
         ChangeNotifierProvider(create: (_) => NavigationProvider()),
         ChangeNotifierProvider(
-          create: (context) => CatalogProvider(
-            cultureRepository,
-            context.read<AuthProvider>(),
-          ),
+          create: (context) =>
+              CatalogProvider(cultureRepository, context.read<AuthProvider>()),
         ),
         ChangeNotifierProvider(
           create: (context) => SubmissionProvider(
@@ -71,6 +70,15 @@ class _RouterHost extends StatefulWidget {
 
 class _RouterHostState extends State<_RouterHost> {
   late final GoRouter _router = AppRouter.create(widget.auth);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<CatalogProvider>().loadIfNeeded();
+    });
+  }
 
   @override
   void dispose() {

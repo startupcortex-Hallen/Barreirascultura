@@ -17,11 +17,13 @@ class CategoriesScreen extends StatelessWidget {
       backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Áreas culturais')),
       body: catalog.categories.isEmpty
-          ? const AppEmptyState(
-              icon: Icons.category_outlined,
-              title: 'Áreas em construção',
-              message: 'As categorias ativas aparecerão aqui.',
-            )
+          ? catalog.loading
+                ? const Center(child: CircularProgressIndicator())
+                : const AppEmptyState(
+                    icon: Icons.category_outlined,
+                    title: 'A?reas em construAA�o',
+                    message: 'As categorias ativas aparecerA�o aqui.',
+                  )
           : LayoutBuilder(
               builder: (context, constraints) {
                 final width = (constraints.maxWidth - 42) / 2;

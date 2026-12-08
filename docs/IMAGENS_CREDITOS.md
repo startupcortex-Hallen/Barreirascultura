@@ -27,3 +27,19 @@ Imagens baixadas do Wikimedia Commons, redimensionadas para banners (1600x900) e
 | saulo_fernandes | Rapper Ouriço | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Saulo_Fernandes.jpg |
 
 Observacao: algumas imagens sao ilustrativas de manifestacoes culturais brasileiras e nao registros especificos de Barreiras. Os textos do acervo indicam quando a imagem e de referencia.
+
+## Imagens de reportagens migradas para o Storage
+
+Estas imagens estavam hospedadas em sites externos sem cabecalho CORS e foram copiadas para o bucket `cultura-media` para funcionar tambem na versao web. Os creditos e links de origem continuam registrados nas respectivas tabelas.
+
+| Arquivo no Storage | Origem |
+| --- | --- |
+| seed/capa_38_teatro_barreiras.jpg | https://barreiras.ba.gov.br/12a-mostra-de-teatro-do-velho-chico-inicia-etapa-de-espetaculos-e-reune-festivais-baianos-em-barreiras/ |
+| seed/capa_34_escola_teatro.jpg | https://barreiras.ba.gov.br/escola-municipal-de-teatro-promove-mostra-artistica-e-valoriza-novos-talentos-da-cena-cultural-de-barreiras/ |
+| seed/mostra_teatro_velho_chico.jpg | https://mostra.teatrovelhochico.com.br/ |
+| seed/youtube_HxRGDMq3YLU.jpg | https://www.youtube.com/watch?v=HxRGDMq3YLU |
+| seed/youtube_6XsXPxEDpKU.jpg | https://www.youtube.com/watch?v=6XsXPxEDpKU |
+
+## Identidade visual
+
+Os arquivos `assets/branding/logo.png`, `assets/branding/logo_wordmark.png`, `assets/branding/app_icon.png` e `assets/branding/app_icon_foreground.png` foram gerados a partir do arquivo `Emblema e Cultura de Barreiras.png`, fornecido pela equipe do projeto. O emblema e a marca devem ser usados conforme a autorizacao institucional aplicavel.

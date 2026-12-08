@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/cultural_event.dart';
 import '../../models/media_item.dart';
-import 'embedded_youtube_player.dart';
+import 'app_video_player.dart';
 import 'section_header.dart';
 import 'smart_image.dart';
 

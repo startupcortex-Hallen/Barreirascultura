@@ -121,12 +121,21 @@ class CatalogListScreen extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 110),
                     sliver: SliverLayoutBuilder(
                       builder: (context, constraints) {
-                        final width = (constraints.crossAxisExtent - 10) / 2;
-                        final height = width * 1.5;
+                        final crossAxisCount =
+                            constraints.crossAxisExtent >= 1100
+                            ? 4
+                            : constraints.crossAxisExtent >= 760
+                            ? 3
+                            : 2;
+                        final width =
+                            (constraints.crossAxisExtent -
+                                10 * (crossAxisCount - 1)) /
+                            crossAxisCount;
+                        final height = width * 1.4;
                         return SliverGrid(
                           gridDelegate:
                               SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
+                                crossAxisCount: crossAxisCount,
                                 mainAxisSpacing: 10,
                                 crossAxisSpacing: 10,
                                 childAspectRatio: width / height,

@@ -1,0 +1,88 @@
+name: Deploy Barreiras Cultura no GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+env:
+  SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://kybqgnghxeyahdsgzvlx.supabase.co' }}
+  SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt5YnFnbmdoeGV5YWhkc2d6dmx4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1NjkxNjcsImV4cCI6MjA5OTE0NTE2N30.xH94F0DtRABJg7frIzki_Zaf5tWwiN8zhndE-OOi-8g' }}
+  SUPABASE_SCHEMA: cultura
+
+jobs:
+  build:
+    name: Verificar e compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.7'
+          channel: stable
+          cache: true
+
+      - name: Instalar dependências
+        run: flutter pub get
+
+      - name: Analisar código
+        run: flutter analyze
+
+      - name: Executar testes
+        run: flutter test
+
+      - name: Compilar Flutter Web
+        run: |
+          flutter build web --release --base-href /Barreirascultura/ \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
+            --dart-define=SUPABASE_SCHEMA="$SUPABASE_SCHEMA" \
+            --dart-define=APP_DEMO_MODE=false
+
+      - name: Preparar fallback de rotas e GitHub Pages
+        run: |
+          cp build/web/index.html build/web/404.html
+          touch build/web/.nojekyll
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Empacotar site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    name: Publicar no GitHub Pages
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Publicar site
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Registrar link publicado
+        run: |
+          echo "Barreiras Cultura publicado em: ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"

@@ -1,23 +1,31 @@
 {
     "name": "Barreiras Cultura",
     "short_name": "Barreiras Cultura",
+    "id": "./",
     "start_url": ".",
+    "scope": "./",
     "display": "standalone",
+    "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
     "background_color": "#F4F7FB",
     "theme_color": "#0D47A1",
-    "description": "Acervo cultural vivo de Barreiras-BA: entidades, artistas, projetos, espacos e midias.",
-    "orientation": "portrait-primary",
+    "description": "Acervo cultural vivo de Barreiras-BA: entidades, artistas, projetos, espaços, eventos e mídias da cultura barreirense.",
+    "lang": "pt-BR",
+    "dir": "ltr",
+    "orientation": "any",
+    "categories": ["education", "entertainment", "lifestyle"],
     "prefer_related_applications": false,
     "icons": [
         {
             "src": "icons/Icon-192.png",
             "sizes": "192x192",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any"
         },
         {
             "src": "icons/Icon-512.png",
             "sizes": "512x512",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any"
         },
         {
             "src": "icons/Icon-maskable-192.png",

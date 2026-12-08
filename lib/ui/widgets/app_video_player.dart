@@ -117,7 +117,7 @@ class _AppVideoPlayerState extends State<AppVideoPlayer>
     if (box == null || !box.hasSize) return;
     final top = box.localToGlobal(Offset.zero).dy;
     final fixedTopBarBottom =
-        MediaQuery.paddingOf(playerContext).top + kToolbarHeight + 2;
+        MediaQuery.paddingOf(playerContext).top + kToolbarHeight;
     final shouldHide = top < fixedTopBarBottom;
     if (shouldHide == _hiddenUnderFixedBar) return;
     setState(() => _hiddenUnderFixedBar = shouldHide);

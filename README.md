@@ -17,6 +17,7 @@ O projeto foi criado de forma independente a partir de uma cópia seletiva do pr
 - Conteúdo inicial real com fontes públicas e imagens livres do Wikimedia Commons.
 - Telas de detalhe com carrossel de fotos no padrão da home, sem camada de sombreamento sobre a imagem.
 - Player oficial do YouTube embutido em categoria, artista, entidade, projeto, espaço, temporada e mídia.
+- Player padronizado em `AppVideoPlayer`, com proteção contra sobreposição da AppBar durante a rolagem.
 - Vídeos organizados em temporadas/eventos no padrão de série, com lista de episódios e player integrado.
 - CRUD de temporadas/eventos no painel administrativo, com vínculo de cada vídeo a um evento.
 - Acervo audiovisual com batalhas de rima, capoeira, literatura, skate, patins, música, artes, memória e teatro.
@@ -177,6 +178,28 @@ flutter build apk --release --split-per-abi --dart-define-from-file=.env
 
 Os artefatos atuais em `build/` foram gerados conectados ao Supabase. A versão `app-x86_64-release.apk` foi instalada e validada no emulador `Pixel_8_Fresh`, com carrossel, resumo, imagens, mapa e listagens.
 
+Para builds conectados em CI, prefira os defines explícitos:
+
+```sh
+flutter build web --release --base-href /Barreirascultura/ \
+  --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+  --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
+  --dart-define=SUPABASE_SCHEMA=cultura \
+  --dart-define=APP_DEMO_MODE=false
+```
+
+## Publicação web (GitHub Pages)
+
+- URL pública: <https://startupcortex-hallen.github.io/Barreirascultura/>
+- Repositório: <https://github.com/startupcortex-Hallen/Barreirascultura>
+- Deploy automático em cada push para `main`, pelo workflow `.github/workflows/deploy.yml`.
+- O workflow roda `flutter analyze`, `flutter test`, compila web em release e publica `build/web` pelo método oficial do GitHub Pages.
+- O build usa `--base-href /Barreirascultura/`, gera `404.html` como fallback e usa as chaves públicas do Supabase via `--dart-define`.
+- As variáveis `SUPABASE_URL` e `SUPABASE_ANON_KEY` podem ser cadastradas em **Settings → Secrets and variables → Actions**; o workflow possui fallback para as chaves públicas do projeto atual.
+- Nenhuma chave `service_role`, senha ou token administrativo é enviada ao navegador ou ao repositório.
+
+Para testar localmente com o mesmo base-href, sirva `build/web` em um caminho `/Barreirascultura/` (por exemplo, um servidor estático local ou um preview equivalente ao GitHub Pages). Para desenvolvimento, use `flutter run -d chrome`.
+
 ## Imagens e créditos
 
 As imagens iniciais vêm do Wikimedia Commons, com licenças abertas. O autor, a licença e a página de origem ficam registrados em `image_credit` e `image_source_url` no Supabase. A interface exibe o crédito nos banners e nas telas de detalhe. A lista completa está em `docs/IMAGENS_CREDITOS.md`.
@@ -194,6 +217,6 @@ Algumas fotos são ilustrativas de manifestações culturais brasileiras (capoei
 
 ## Identidade e licença
 
-A identidade visual usa uma marca tipográfica/geométrica própria inspirada nas cores municipais. Não há reprodução do brasão oficial nem apresentação como aplicativo oficial da Prefeitura. O uso institucional depende de autorização específica.
+A identidade visual usa o emblema e a marca Barreiras Cultura fornecidos pela equipe do projeto. O aplicativo não se apresenta como canal oficial da Prefeitura; o uso institucional do brasão e da marca depende de autorização específica dos responsáveis.
 
 Consulte `BARREIRAS_CULTURA_MIGRACAO.md` para pendências, testes e próximos passos.
