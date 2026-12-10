@@ -54,7 +54,7 @@ class CarnavalPhotoGallery extends StatelessWidget {
       context: context,
       barrierDismissible: true,
       barrierLabel: 'Fechar galeria',
-      barrierColor: Colors.black.withValues(alpha: 0.9),
+      barrierColor: Colors.black.withValues(alpha: 0.96),
       transitionDuration: const Duration(milliseconds: 260),
       pageBuilder: (context, _, _) =>
           _PhotoViewer(photos: photos, initialIndex: index),
@@ -224,7 +224,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
   Widget build(BuildContext context) {
     final photo = widget.photos[_index];
     return Material(
-      color: Colors.transparent,
+      color: CarnavalColors.ink,
       child: SafeArea(
         child: Stack(
           children: [
@@ -243,6 +243,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
                         borderRadius: BorderRadius.circular(18),
                         child: SmartImage(
                           url: widget.photos[index].image,
+                          fit: BoxFit.contain,
                           fallbackIcon: Icons.photo_camera_back_outlined,
                         ),
                       ),
