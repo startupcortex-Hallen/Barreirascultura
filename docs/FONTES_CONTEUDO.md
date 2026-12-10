@@ -45,6 +45,15 @@ O conteúdo inicial do Barreiras Cultura foi baseado em fontes públicas. O camp
 - Wikipédia — Saulo Fernandes:
   https://pt.wikipedia.org/wiki/Saulo_Fernandes
 
+## Carnaval 2027
+
+- Prefeitura de Barreiras - Barreiras Folia 2027 no Centro Histórico:
+  https://barreiras.ba.gov.br/barreiras-folia-2027-tera-programacao-concentrada-no-centro-historico-da-cidade/
+- Prefeitura de Barreiras - nota de pesar pelo falecimento do carnavalesco Bené Setenta:
+  https://barreiras.ba.gov.br/nota-de-pesar-pelo-falecimento-do-carnavalesco-bene-setenta/
+- Calendarr - datas do Carnaval 2027:
+  https://www.calendarr.com/brasil/carnaval/
+
 ## Observações
 
 - As descrições foram resumidas para uso no catálogo.

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/config/carnaval_config.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../models/catalog_entry.dart';
 import '../../../models/collection.dart';
@@ -13,6 +14,7 @@ import '../../../providers/navigation_provider.dart';
 import '../../widgets/animated_card_entry.dart';
 import '../../widgets/app_brand_bar.dart';
 import '../../widgets/app_states.dart';
+import '../../widgets/carnaval/carnaval_home_card.dart';
 import '../../widgets/category_card.dart';
 import '../../widgets/content_card.dart';
 import '../../widgets/hero_carousel.dart';
@@ -75,9 +77,7 @@ class _HomeScreenState extends State<HomeScreen> {
     for (final category in catalog.categories) {
       if (category.coverUrl != null) return category.coverUrl;
     }
-    return catalog.media.isEmpty
-        ? null
-        : catalog.media.first.thumbnailEfetiva;
+    return catalog.media.isEmpty ? null : catalog.media.first.thumbnailEfetiva;
   }
 
   @override
@@ -124,20 +124,23 @@ class _HomeScreenState extends State<HomeScreen> {
     final banners = catalog.homeBanners;
     final heroes = catalog.featuredEntries;
     final sections = catalog.homeSections
-        .where((section) => section.active && section.type != HomeSectionType.hero)
+        .where(
+          (section) => section.active && section.type != HomeSectionType.hero,
+        )
         .toList();
 
     return CustomScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       slivers: [
+        if (CarnavalConfig.homeVisibleAt(DateTime.now()))
+          SliverToBoxAdapter(
+            child: CarnavalHomeCard(onTap: () => context.go('/carnaval')),
+          ),
         if (banners.isNotEmpty)
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(10, 6, 10, 0),
-              child: HomeBannerCarousel(
-                banners: banners,
-                onOpen: _openBanner,
-              ),
+              child: HomeBannerCarousel(banners: banners, onOpen: _openBanner),
             ),
           )
         else if (heroes.isNotEmpty)
@@ -432,25 +435,25 @@ class _ContributeBanner extends StatelessWidget {
                       Text(
                         authenticated
                             ? canContribute
-                                ? 'Compartilhe sua cultura'
-                                : 'Sua conta é de visitante'
+                                  ? 'Compartilhe sua cultura'
+                                  : 'Sua conta é de visitante'
                             : 'A cultura de Barreiras é feita por muitas mãos',
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w800,
-                            ),
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                       const SizedBox(height: 3),
                       Text(
                         authenticated
                             ? canContribute
-                                ? 'Cadastre sua entidade, projeto ou registro cultural.'
-                                : 'Solicite permissão de colaborador para enviar conteúdo.'
+                                  ? 'Cadastre sua entidade, projeto ou registro cultural.'
+                                  : 'Solicite permissão de colaborador para enviar conteúdo.'
                             : 'Crie sua conta para enviar registros, projetos e memórias.',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Colors.white.withValues(alpha: 0.8),
-                              fontSize: 11,
-                            ),
+                          color: Colors.white.withValues(alpha: 0.8),
+                          fontSize: 11,
+                        ),
                       ),
                     ],
                   ),
@@ -526,10 +529,10 @@ class _Footer extends StatelessWidget {
           Text(
             'BARREIRAS CULTURA',
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  letterSpacing: 3,
-                  color: AppColors.brandGreenLight,
-                  fontWeight: FontWeight.w900,
-                ),
+              letterSpacing: 3,
+              color: AppColors.brandGreenLight,
+              fontWeight: FontWeight.w900,
+            ),
           ),
           const SizedBox(height: 6),
           Text(
@@ -537,9 +540,9 @@ class _Footer extends StatelessWidget {
             'organizar e divulgar a cultura local.',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.secondaryText,
-                  height: 1.5,
-                ),
+              color: AppColors.secondaryText,
+              height: 1.5,
+            ),
           ),
           const SizedBox(height: 12),
           if (demo)

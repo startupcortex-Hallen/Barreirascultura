@@ -51,4 +51,5 @@ flutter:
   assets:
     - assets/branding/logo.png
     - assets/branding/logo_wordmark.png
+    - assets/carnaval/
     - assets/demo/

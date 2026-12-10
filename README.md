@@ -9,6 +9,7 @@ O projeto foi criado de forma independente a partir de uma cópia seletiva do pr
 - Interface em português do Brasil, com tema claro institucional.
 - Identidade própria em azul, verde, vermelho e branco.
 - Home com carrossel de banners, resumo do acervo, fileiras horizontais e categorias com foto.
+- Área temporária do Carnaval 2027 com atalho na home, programação por dia, blocos, galeria, polos e memória do Folia.
 - Todos os cards da home possuem imagem, crédito e rota direta.
 - Navegação: Início, Explorar, Mapa, Acervo e Perfil.
 - Listagens próprias para áreas, entidades, artistas, projetos, espaços e acervo.
@@ -104,9 +105,19 @@ Rotas diretas da home:
 - `/projetos`
 - `/espacos`
 - `/midias`
+- `/carnaval`
 - `/categoria/:id`
 - `/colecao/:id`
 - `/entidade/:id`, `/projeto/:id`, `/artista/:id`, `/espaco/:id`, `/midia/:id`
+
+### Carnaval 2027
+
+A rota temporária `/carnaval` reúne o Barreiras Folia 2027 com atalho na home, programação por dia, blocos anunciados, galeria de fotos, polos e a memória do carnavalesco Bené Setenta. O conteúdo fica centralizado em `lib/data/carnaval_content.dart`.
+
+- Datas oficiais divulgadas pela Prefeitura: 5 a 9 de fevereiro de 2027, no Circuito Zé de Hermes, Centro Histórico.
+- O dia 10 de fevereiro aparece como despedida cultural a confirmar.
+- A grade de shows ainda não foi divulgada; a tela sinaliza a programação como preliminar e pode ser atualizada sem migrations.
+- Fontes: [anúncio oficial do Barreiras Folia 2027](https://barreiras.ba.gov.br/barreiras-folia-2027-tera-programacao-concentrada-no-centro-historico-da-cidade/) e [nota sobre Bené Setenta](https://barreiras.ba.gov.br/nota-de-pesar-pelo-falecimento-do-carnavalesco-bene-setenta/).
 
 ### Primeiro administrador
 

@@ -40,6 +40,16 @@ Estas imagens estavam hospedadas em sites externos sem cabecalho CORS e foram co
 | seed/youtube_HxRGDMq3YLU.jpg | https://www.youtube.com/watch?v=HxRGDMq3YLU |
 | seed/youtube_6XsXPxEDpKU.jpg | https://www.youtube.com/watch?v=6XsXPxEDpKU |
 
+## Carnaval 2027
+
+| Arquivo | Autor / crédito | Fonte |
+| --- | --- | --- |
+| carnaval_raparigas_1_banner.jpg | Turismo Bahia / Ronaldo Carvalho - CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Bloco_As_Raparigas_no_Carnaval_de_Barreiras_em_(20.02)._Foto-_Ronaldo_Carvalho_-_Ag_A_TARDE_(6916616465).jpg |
+| carnaval_raparigas_2_banner.jpg | Turismo Bahia / Ronaldo Carvalho - CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Bloco_As_Raparigas_no_Carnaval_de_Barreiras_em_(20.02)._Foto-_Ronaldo_Carvalho_-_Ag_A_TARDE_(6916619473).jpg |
+| assets/carnaval/encontro_blocos_01.jpg | Dircom/PMB - Prefeitura de Barreiras | https://barreiras.ba.gov.br/barreiras-folia-2027-tera-programacao-concentrada-no-centro-historico-da-cidade/ |
+| assets/carnaval/encontro_blocos_02.jpg | Dircom/PMB - Prefeitura de Barreiras | https://barreiras.ba.gov.br/barreiras-folia-2027-tera-programacao-concentrada-no-centro-historico-da-cidade/ |
+| assets/carnaval/encontro_blocos_03.jpg | Dircom/PMB - Prefeitura de Barreiras | https://barreiras.ba.gov.br/barreiras-folia-2027-tera-programacao-concentrada-no-centro-historico-da-cidade/ |
+
 ## Identidade visual
 
 Os arquivos `assets/branding/logo.png`, `assets/branding/logo_wordmark.png`, `assets/branding/app_icon.png` e `assets/branding/app_icon_foreground.png` foram gerados a partir do arquivo `Emblema e Cultura de Barreiras.png`, fornecido pela equipe do projeto. O emblema e a marca devem ser usados conforme a autorizacao institucional aplicavel.
