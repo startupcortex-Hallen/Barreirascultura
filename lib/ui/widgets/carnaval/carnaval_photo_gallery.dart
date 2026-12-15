@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/helpers/safe_url.dart';
 
 import '../../../core/theme/carnaval_colors.dart';
 import '../../../models/carnaval.dart';
@@ -331,10 +331,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
                           ),
                         ),
                         TextButton.icon(
-                          onPressed: () => launchUrl(
-                            Uri.parse(photo.sourceUrl),
-                            mode: LaunchMode.externalApplication,
-                          ),
+                          onPressed: () => SafeUrl.launch(photo.sourceUrl),
                           icon: const Icon(Icons.open_in_new_rounded, size: 13),
                           label: const Text(
                             'Fonte',

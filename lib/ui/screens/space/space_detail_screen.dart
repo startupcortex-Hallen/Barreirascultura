@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/helpers/safe_url.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../models/catalog_entry.dart';
@@ -44,20 +44,17 @@ class SpaceDetailScreen extends StatelessWidget {
 
   Future<void> _openMap(BuildContext context, CulturalSpace space) async {
     if (!space.hasLocation) return;
-    final uri = Uri.parse(
+    await SafeUrl.launch(
       'https://www.openstreetmap.org/?mlat=${space.latitude}&mlon=${space.longitude}#map=16/${space.latitude}/${space.longitude}',
     );
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   Future<void> _contact(BuildContext context, String contact) async {
-    final uri = Uri.tryParse(
+    await SafeUrl.launch(
       contact.contains('@')
           ? 'mailto:$contact'
           : 'https://wa.me/${contact.replaceAll(RegExp(r'[^0-9]'), '')}',
     );
-    if (uri == null) return;
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   @override

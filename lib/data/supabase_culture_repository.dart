@@ -28,8 +28,14 @@ class SupabaseCultureRepository implements CultureRepository {
     return const [];
   }
 
-  String _searchTerm(String query) =>
-      query.trim().replaceAll(',', ' ').replaceAll('%', '');
+  String _searchTerm(String query) {
+    final cleaned = query
+        .trim()
+        .replaceAll(RegExp(r'[,%()*:"\\]'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    return cleaned.length > 80 ? cleaned.substring(0, 80) : cleaned;
+  }
 
   @override
   Future<List<CulturalCategory>> fetchCategories({

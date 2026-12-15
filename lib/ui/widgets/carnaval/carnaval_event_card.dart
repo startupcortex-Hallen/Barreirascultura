@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/helpers/safe_url.dart';
 
 import '../../../core/theme/carnaval_colors.dart';
 import '../../../models/carnaval.dart';
@@ -416,10 +416,9 @@ Future<void> showCarnavalEventSheet(BuildContext context, CarnavalEvent event) {
 }
 
 Future<void> _openMap(String location) async {
-  final uri = Uri.parse(
+  await SafeUrl.launch(
     'https://www.openstreetmap.org/search?query=${Uri.encodeComponent('$location, Barreiras - BA')}',
   );
-  await launchUrl(uri, mode: LaunchMode.externalApplication);
 }
 
 class _SheetInfoRow extends StatelessWidget {

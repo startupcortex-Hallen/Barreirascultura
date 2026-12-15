@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/helpers/safe_url.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../models/catalog_entry.dart';
@@ -45,10 +45,9 @@ class EventDetailScreen extends StatelessWidget {
 
   Future<void> _openMap(BuildContext context, CulturalEvent event) async {
     if (!event.hasLocation) return;
-    final uri = Uri.parse(
+    await SafeUrl.launch(
       'https://www.openstreetmap.org/?mlat=${event.latitude}&mlon=${event.longitude}#map=16/${event.latitude}/${event.longitude}',
     );
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   @override

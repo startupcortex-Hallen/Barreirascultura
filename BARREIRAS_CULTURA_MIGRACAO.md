@@ -155,7 +155,7 @@ Recursos:
 
 ## 8. Supabase
 
-Projeto usado: `kybqgnghxeyahdsgzvlx`.
+Projeto usado atualmente: `rudmeztnxsxipmfytuem` (migrado em 15/12/2026; anteriormente `kybqgnghxeyahdsgzvlx`).
 
 - As dez migrations foram aplicadas com sucesso via API de gerenciamento.
 - Foram criados `home_banners`, campos de credito/origem de imagem e fontes publicas dos registros.

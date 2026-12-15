@@ -9,21 +9,21 @@ const String carnavalOfficialLabel =
 const String carnavalLastUpdated = '10/12/2026';
 
 const String carnavalHeroImage =
-    'https://kybqgnghxeyahdsgzvlx.supabase.co/storage/v1/object/public/cultura-media/seed/carnaval_raparigas_1_banner.jpg';
+    'https://rudmeztnxsxipmfytuem.supabase.co/storage/v1/object/public/cultura-media/seed/carnaval_raparigas_1_banner.jpg';
 const String carnavalHeroCredit =
     'Bloco As Raparigas • Turismo Bahia / Ronaldo Carvalho • CC BY-SA 2.0';
 
 const String carnavalSecondaryImage =
-    'https://kybqgnghxeyahdsgzvlx.supabase.co/storage/v1/object/public/cultura-media/seed/carnaval_raparigas_2_banner.jpg';
+    'https://rudmeztnxsxipmfytuem.supabase.co/storage/v1/object/public/cultura-media/seed/carnaval_raparigas_2_banner.jpg';
 const String carnavalSecondaryCredit =
     'Carnaval de Barreiras • Turismo Bahia / Ronaldo Carvalho • CC BY-SA 2.0';
 
 const String carnavalCenterImage =
-    'https://kybqgnghxeyahdsgzvlx.supabase.co/storage/v1/object/public/cultura-media/seed/barreiras_centro_banner.jpg';
+    'https://rudmeztnxsxipmfytuem.supabase.co/storage/v1/object/public/cultura-media/seed/barreiras_centro_banner.jpg';
 const String carnavalCaisImage =
-    'https://kybqgnghxeyahdsgzvlx.supabase.co/storage/v1/object/public/cultura-media/seed/cais_panorama_banner.jpg';
+    'https://rudmeztnxsxipmfytuem.supabase.co/storage/v1/object/public/cultura-media/seed/cais_panorama_banner.jpg';
 const String carnavalCatedralImage =
-    'https://kybqgnghxeyahdsgzvlx.supabase.co/storage/v1/object/public/cultura-media/seed/catedral_barreiras_banner.jpg';
+    'https://rudmeztnxsxipmfytuem.supabase.co/storage/v1/object/public/cultura-media/seed/catedral_barreiras_banner.jpg';
 
 const List<CarnavalBlock> carnavalBlocks = [
   CarnavalBlock(name: 'Allanbick'),

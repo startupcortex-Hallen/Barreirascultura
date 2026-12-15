@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/helpers/safe_url.dart';
 
 import '../../../core/helpers/format_helpers.dart';
 import '../../../core/theme/app_colors.dart';
@@ -73,9 +73,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen> {
   Future<void> _openExternal(MediaItem media) async {
     final url = media.externalUrl;
     if (url == null || url.isEmpty) return;
-    final uri = Uri.tryParse(url);
-    if (uri == null) return;
-    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    final ok = await SafeUrl.launch(url);
     if (!ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Não foi possível abrir o link externo.')),

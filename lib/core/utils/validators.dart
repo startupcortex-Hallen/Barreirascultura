@@ -31,6 +31,10 @@ class Validators {
     if (uri == null || !uri.hasScheme || uri.host.isEmpty) {
       return 'Informe uma URL valida';
     }
+    final scheme = uri.scheme.toLowerCase();
+    if (scheme != 'http' && scheme != 'https') {
+      return 'Use apenas links http ou https';
+    }
     return null;
   }
 

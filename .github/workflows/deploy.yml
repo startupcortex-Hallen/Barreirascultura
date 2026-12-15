@@ -16,8 +16,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://kybqgnghxeyahdsgzvlx.supabase.co' }}
-  SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt5YnFnbmdoeGV5YWhkc2d6dmx4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1NjkxNjcsImV4cCI6MjA5OTE0NTE2N30.xH94F0DtRABJg7frIzki_Zaf5tWwiN8zhndE-OOi-8g' }}
+  SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://rudmeztnxsxipmfytuem.supabase.co' }}
+  SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ1ZG1lenRueHN4aXBtZnl0dWVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgyMDcxOTAsImV4cCI6MjEwMzc4MzE5MH0.zub8y9M4l1NbeKUFVJ6y0TFW1pvWjJM1uPXX2Uabv74' }}
   SUPABASE_SCHEMA: cultura
 
 jobs:

@@ -31,6 +31,8 @@ O projeto foi criado de forma independente a partir de uma cópia seletiva do pr
 - Envio de conteúdo por colaboradores com moderação.
 - Colaboradores podem editar e excluir as próprias contribuições no perfil.
 - Painel administrativo com banners, moderação, categorias, home, temporadas, coleções, CRUD e usuários.
+- Rotas protegidas por papel, tela de pagina nao encontrada e links externos com allowlist.
+- Rate limit no cliente para login, cadastro, denuncias e contribuicoes.
 - Supabase isolado no schema `cultura`, com RLS e Storage.
 - Modo demonstração local quando o Supabase não está configurado.
 
@@ -66,11 +68,14 @@ O arquivo `.env` está no `.gitignore` e não deve ser versionado. Nunca coloque
 
 ### Projeto compartilhado
 
-O projeto Supabase atual também hospeda outro aplicativo no schema `public`. Por segurança:
+O projeto Supabase atual (`rudmeztnxsxipmfytuem`) também hospeda outro aplicativo no schema `public`. Por segurança:
 
 - o Barreiras Cultura usa exclusivamente o schema `cultura`;
-- o PostgREST foi configurado para expor também o schema `cultura`;
+- o PostgREST expõe `public`, `graphql_public` e `cultura`;
+- as imagens ficam no bucket próprio `cultura-media`;
 - nenhuma tabela, policy ou credencial do schema `public` foi alterada.
+
+O schema exposto é configurado no painel do Supabase em **Project Settings → API/Data API → Exposed schemas** (ou via Management API `PATCH /v1/projects/{ref}/postgrest` com `db_schema` contendo `cultura`).
 
 Para produção, recomenda-se criar um projeto Supabase dedicado ao Barreiras Cultura.
 
@@ -94,6 +99,7 @@ Ordem:
 12. `20261207000011_events_and_seasons.sql`
 13. `20261207000012_event_locations.sql`
 14. `20261207000013_theater_category.sql`
+15. `20261207000014_rate_limit_guard.sql`
 
 A seed cria as nove áreas culturais, as fileiras iniciais, banners e o conteúdo cultural real com fontes públicas. As imagens ficam no bucket `cultura-media`, com autor, licença e link da fonte registrados no banco.
 

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../core/security/rate_limiter.dart';
 import '../data/culture_repository.dart';
 import '../models/artist.dart';
 import '../models/catalog_entry.dart';
@@ -182,6 +183,17 @@ class SubmissionProvider extends ChangeNotifier {
   }
 
   Future<bool> _save(Future<void> Function() action) async {
+    final profile = _auth.profile;
+    if (profile != null &&
+        !appRateLimiter.tryConsume(
+          'submit:${profile.id}',
+          maxAttempts: 10,
+          window: const Duration(minutes: 5),
+        )) {
+      _error = 'Muitos envios em pouco tempo. Aguarde alguns minutos.';
+      notifyListeners();
+      return false;
+    }
     _saving = true;
     _error = null;
     notifyListeners();

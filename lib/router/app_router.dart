@@ -27,6 +27,7 @@ import '../ui/screens/contribution/project_form_screen.dart';
 import '../ui/screens/contribution/space_form_screen.dart';
 import '../ui/screens/entity/entity_detail_screen.dart';
 import '../ui/screens/event/event_detail_screen.dart';
+import '../ui/screens/errors/route_not_found_screen.dart';
 import '../ui/screens/event/event_route_screen.dart';
 import '../ui/screens/media/media_detail_screen.dart';
 import '../ui/screens/project/project_detail_screen.dart';
@@ -39,6 +40,8 @@ class AppRouter {
     return GoRouter(
       initialLocation: '/',
       refreshListenable: auth,
+      errorBuilder: (context, state) =>
+          RouteNotFoundScreen(location: state.uri.toString()),
       redirect: (context, state) {
         final authenticated = auth.isAuthenticated;
         final path = state.uri.path;
@@ -47,11 +50,25 @@ class AppRouter {
         if (!authenticated && protected) {
           return '/login?from=${Uri.encodeComponent(state.uri.toString())}';
         }
+        if (authenticated && path.startsWith('/admin/') && !auth.canModerate) {
+          return '/admin';
+        }
+        if (authenticated &&
+            path.startsWith('/contribuir/') &&
+            !auth.canContribute) {
+          return '/contribuir';
+        }
         if (authenticated && (path == '/login' || path == '/registro')) {
           final from = state.uri.queryParameters['from'];
           if (from != null && from.isNotEmpty) {
             final decoded = Uri.decodeComponent(from);
-            if (decoded.startsWith('/')) return decoded;
+            if (decoded.startsWith('/') &&
+                !decoded.startsWith('//') &&
+                !decoded.contains('\\') &&
+                decoded != '/login' &&
+                decoded != '/registro') {
+              return decoded;
+            }
           }
           return '/';
         }

@@ -387,7 +387,6 @@ create index if not exists idx_entities_status on cultura.entities (status);
 create index if not exists idx_entities_category on cultura.entities (category_id);
 create index if not exists idx_entities_created_by on cultura.entities (created_by);
 create index if not exists idx_entities_location on cultura.entities (latitude, longitude);
-create index if not exists idx_entities_name_trgm on cultura.entities using gin (name extensions.gin_trgm_ops);
 
 create index if not exists idx_entity_members_user on cultura.entity_members (user_id);
 create index if not exists idx_artists_status on cultura.artists (status);
@@ -398,7 +397,6 @@ create index if not exists idx_projects_status on cultura.projects (status);
 create index if not exists idx_projects_category on cultura.projects (category_id);
 create index if not exists idx_projects_entity on cultura.projects (entity_id);
 create index if not exists idx_projects_created_by on cultura.projects (created_by);
-create index if not exists idx_projects_title_trgm on cultura.projects using gin (title extensions.gin_trgm_ops);
 
 create index if not exists idx_events_status on cultura.events (status);
 create index if not exists idx_events_category on cultura.events (category_id);
@@ -412,7 +410,6 @@ create index if not exists idx_media_project on cultura.media (project_id);
 create index if not exists idx_media_artist on cultura.media (artist_id);
 create index if not exists idx_media_created_by on cultura.media (created_by);
 create index if not exists idx_media_featured on cultura.media (featured, display_order);
-create index if not exists idx_media_title_trgm on cultura.media using gin (title extensions.gin_trgm_ops);
 
 create index if not exists idx_spaces_status on cultura.cultural_spaces (status);
 create index if not exists idx_spaces_category on cultura.cultural_spaces (category_id);
@@ -423,6 +420,38 @@ create index if not exists idx_collection_items_collection on cultura.collection
 create index if not exists idx_home_sections_active_order on cultura.home_sections (active, display_order);
 create index if not exists idx_reports_status on cultura.reports (status);
 create index if not exists idx_watch_progress_updated on cultura.watch_progress (updated_at);
+
+-- Indices de busca tolerantes a acentos: usam o schema onde pg_trgm estiver
+-- instalado (extensions em projetos antigos, public em projetos novos).
+do $$
+declare
+  trgm_schema text;
+begin
+  select n.nspname
+    into trgm_schema
+    from pg_extension e
+    join pg_namespace n on n.oid = e.extnamespace
+   where e.extname = 'pg_trgm';
+
+  if trgm_schema is not null then
+    execute format(
+      'create index if not exists idx_entities_name_trgm '
+      'on cultura.entities using gin (name %I.gin_trgm_ops)',
+      trgm_schema
+    );
+    execute format(
+      'create index if not exists idx_projects_title_trgm '
+      'on cultura.projects using gin (title %I.gin_trgm_ops)',
+      trgm_schema
+    );
+    execute format(
+      'create index if not exists idx_media_title_trgm '
+      'on cultura.media using gin (title %I.gin_trgm_ops)',
+      trgm_schema
+    );
+  end if;
+end;
+$$;
 
 -- -----------------------------------------------------------------------------
 -- Funcoes auxiliares

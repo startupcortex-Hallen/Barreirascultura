@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../core/security/rate_limiter.dart';
 import '../data/auth_repository.dart';
 import '../models/enums.dart';
 import '../models/profile.dart';
@@ -45,18 +46,30 @@ class AuthProvider extends ChangeNotifier {
   }
 
   Future<bool> signIn({required String email, required String password}) async {
+    final rateKey = 'auth:signin:${email.trim().toLowerCase()}';
+    if (!appRateLimiter.tryConsume(
+      rateKey,
+      maxAttempts: 5,
+      window: const Duration(minutes: 1),
+    )) {
+      _error = 'Muitas tentativas de login. Aguarde um minuto e tente de novo.';
+      notifyListeners();
+      return false;
+    }
     _loading = true;
     _error = null;
     notifyListeners();
     try {
       _profile = await _repository.signIn(email: email, password: password);
+      appRateLimiter.reset(rateKey);
       _loading = false;
       notifyListeners();
       return true;
     } on AuthException catch (error) {
       _error = _mapError(error.message);
     } catch (error) {
-      _error = 'Nao foi possivel entrar. Verifique sua conexao e tente de novo.';
+      _error =
+          'Nao foi possivel entrar. Verifique sua conexao e tente de novo.';
       debugPrint('Erro no login: $error');
     }
     _loading = false;
@@ -69,6 +82,16 @@ class AuthProvider extends ChangeNotifier {
     required String email,
     required String password,
   }) async {
+    final rateKey = 'auth:signup:${email.trim().toLowerCase()}';
+    if (!appRateLimiter.tryConsume(
+      rateKey,
+      maxAttempts: 3,
+      window: const Duration(minutes: 10),
+    )) {
+      _error = 'Muitas tentativas de cadastro. Aguarde alguns minutos.';
+      notifyListeners();
+      return false;
+    }
     _loading = true;
     _error = null;
     notifyListeners();

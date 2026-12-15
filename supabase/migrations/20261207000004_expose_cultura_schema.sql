@@ -1,9 +1,9 @@
 -- =============================================================================
 -- Expoe o schema `cultura` no PostgREST sem remover os schemas existentes.
+--
+-- No Supabase hospedado, alterar o role authenticator nao e suficiente: o
+-- schema precisa ser adicionado em Project Settings -> API/Data API ->
+-- Exposed schemas (ou via Management API PATCH /v1/projects/{ref}/postgrest
+-- com db_schema = "public,graphql_public,cultura"). Este arquivo fica como
+-- registro documental da configuracao necessaria.
 -- =============================================================================
-
-alter role authenticator
-  set pgrst.db_schemas = 'public, storage, graphql_public, cultura';
-
-notify pgrst, 'reload config';
-notify pgrst, 'reload schema';

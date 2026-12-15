@@ -4,7 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/helpers/safe_url.dart';
 
 import '../../../core/config/carnaval_config.dart';
 import '../../../core/theme/carnaval_colors.dart';
@@ -82,7 +82,7 @@ class _CarnavalScreenState extends State<CarnavalScreen>
   }
 
   void _openExternal(String url) {
-    launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    SafeUrl.launch(url);
   }
 
   @override

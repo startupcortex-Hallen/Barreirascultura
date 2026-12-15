@@ -7,7 +7,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/helpers/safe_url.dart';
 
 import '../../../core/config/app_config.dart';
 import '../../../core/routing/route_service.dart';
@@ -267,11 +267,10 @@ class _EventRouteScreenState extends State<EventRouteScreen> {
     final origin = _userPosition == null
         ? ''
         : '&origin=${_userPosition!.latitude},${_userPosition!.longitude}';
-    final uri = Uri.parse(
+    await SafeUrl.launch(
       'https://www.google.com/maps/dir/?api=1$origin'
       '&destination=${event.latitude},${event.longitude}&travelmode=driving',
     );
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   Future<void> _showSteps() async {

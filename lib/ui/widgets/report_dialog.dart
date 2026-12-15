@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/security/rate_limiter.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/enums.dart';
 import '../../providers/auth_provider.dart';
@@ -44,6 +46,7 @@ Future<void> showContentReport(
       content: TextField(
         controller: reasonController,
         maxLines: 4,
+        maxLength: 2000,
         decoration: const InputDecoration(
           labelText: 'Motivo',
           hintText: 'Descreva o problema encontrado',
@@ -57,7 +60,9 @@ Future<void> showContentReport(
         ElevatedButton(
           onPressed: () {
             final text = reasonController.text.trim();
-            if (text.length >= 5) Navigator.pop(dialogContext, text);
+            if (text.length >= 5 && text.length <= 2000) {
+              Navigator.pop(dialogContext, text);
+            }
           },
           child: const Text('Enviar denuncia'),
         ),
@@ -68,16 +73,29 @@ Future<void> showContentReport(
   if (reason == null || reason.isEmpty || !context.mounted) return;
   try {
     await context.read<CatalogProvider>().submitReport(
-          contentType: contentType,
-          contentId: contentId,
-          reason: reason,
-        );
+      contentType: contentType,
+      contentId: contentId,
+      reason: reason,
+    );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Denúncia enviada para a moderação.'),
-        ),
+        const SnackBar(content: Text('Denúncia enviada para a moderação.')),
       );
+    }
+  } on RateLimitException catch (error) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(error.message)));
+    }
+  } on PostgrestException catch (error) {
+    if (context.mounted) {
+      final message = error.message.toLowerCase().contains('limite')
+          ? 'Muitas denuncias em pouco tempo. Aguarde alguns minutos.'
+          : 'Nao foi possivel enviar a denuncia agora.';
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
     }
   } catch (_) {
     if (context.mounted) {

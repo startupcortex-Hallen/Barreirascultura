@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/helpers/safe_url.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../models/artist.dart';
@@ -44,9 +44,7 @@ class ArtistDetailScreen extends StatelessWidget {
   }
 
   void _launch(String url) {
-    final uri = Uri.tryParse(url);
-    if (uri == null) return;
-    launchUrl(uri, mode: LaunchMode.externalApplication);
+    SafeUrl.launch(url);
   }
 
   @override

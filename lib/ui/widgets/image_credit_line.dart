@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../core/helpers/safe_url.dart';
 
 import '../../core/theme/app_colors.dart';
 
@@ -32,18 +32,13 @@ class ImageCreditLine extends StatelessWidget {
           Text(
             'Foto: $credit',
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: AppColors.hint,
-                  fontSize: 9,
-                ),
+              color: AppColors.hint,
+              fontSize: 9,
+            ),
           ),
           if (source != null && source.isNotEmpty)
             TextButton(
-              onPressed: () {
-                final uri = Uri.tryParse(source);
-                if (uri != null) {
-                  launchUrl(uri, mode: LaunchMode.externalApplication);
-                }
-              },
+              onPressed: () => SafeUrl.launch(source),
               style: TextButton.styleFrom(
                 minimumSize: Size.zero,
                 padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -51,10 +46,7 @@ class ImageCreditLine extends StatelessWidget {
               ),
               child: const Text(
                 'Ver fonte',
-                style: TextStyle(
-                  color: AppColors.brandGreenLight,
-                  fontSize: 9,
-                ),
+                style: TextStyle(color: AppColors.brandGreenLight, fontSize: 9),
               ),
             ),
         ],

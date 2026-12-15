@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../core/security/rate_limiter.dart';
 import '../data/culture_repository.dart';
 import '../models/artist.dart';
 import '../models/catalog_entry.dart';
@@ -514,6 +515,24 @@ class CatalogProvider extends ChangeNotifier {
     required String reason,
   }) async {
     final profile = _auth.profile;
+    final userId = profile?.id ?? 'anon';
+    final contentKey = 'report:${contentType.wire}:$contentId:$userId';
+    final userKey = 'report:user:$userId';
+    final contentAllowed = appRateLimiter.tryConsume(
+      contentKey,
+      maxAttempts: 3,
+      window: const Duration(minutes: 10),
+    );
+    final userAllowed = appRateLimiter.tryConsume(
+      userKey,
+      maxAttempts: 10,
+      window: const Duration(minutes: 10),
+    );
+    if (!contentAllowed || !userAllowed) {
+      throw const RateLimitException(
+        'Muitas denuncias em pouco tempo. Aguarde alguns minutos.',
+      );
+    }
     await _repository.submitReport(
       ContentReport(
         id: '',
