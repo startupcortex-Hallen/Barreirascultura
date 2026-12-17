@@ -148,7 +148,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
       context.pop();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Não foi possível salvar o evento.'),
           backgroundColor: AppColors.error,
         ),

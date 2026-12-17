@@ -58,7 +58,7 @@ class EntityDetailScreen extends StatelessWidget {
     final entity = _find(context);
     if (entity == null) {
       return Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(title: const Text('Entidade')),
         body: const AppEmptyState(
           icon: Icons.groups_outlined,
@@ -118,7 +118,7 @@ class EntityDetailScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
@@ -180,7 +180,7 @@ class EntityDetailScreen extends StatelessWidget {
                           color: AppColors.surface,
                         ),
                         clipBehavior: Clip.antiAlias,
-                        child: const Icon(
+                        child: Icon(
                           Icons.groups_rounded,
                           color: AppColors.brandGreenLight,
                         ),
@@ -276,7 +276,7 @@ class EntityDetailScreen extends StatelessWidget {
                   const SizedBox(height: 10),
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.place_outlined,
                         size: 14,
                         color: AppColors.hint,
@@ -305,7 +305,7 @@ class EntityDetailScreen extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.history_edu_rounded,
                                 size: 18,
                                 color: AppColors.brandGreenLight,

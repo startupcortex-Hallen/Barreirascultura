@@ -25,14 +25,14 @@ class CategoryScreen extends StatelessWidget {
     final catalog = context.watch<CatalogProvider>();
     final category = catalog.categoryById(categoryId);
     if (catalog.loading && category == null) {
-      return const Scaffold(
-        backgroundColor: AppColors.background,
+      return Scaffold(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: Center(child: CircularProgressIndicator()),
       );
     }
     if (category == null) {
       return Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(title: const Text('Area cultural')),
         body: const AppEmptyState(
           icon: Icons.category_outlined,
@@ -67,7 +67,7 @@ class CategoryScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(

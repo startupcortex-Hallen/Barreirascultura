@@ -379,15 +379,15 @@ class _EventRouteScreenState extends State<EventRouteScreen> {
   @override
   Widget build(BuildContext context) {
     if (_loadingEvent) {
-      return const Scaffold(
-        backgroundColor: AppColors.background,
+      return Scaffold(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: Center(child: CircularProgressIndicator()),
       );
     }
     final event = _event;
     if (event == null) {
       return Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(title: const Text('Rota do evento')),
         body: const AppEmptyState(
           icon: Icons.event_busy_outlined,
@@ -397,7 +397,7 @@ class _EventRouteScreenState extends State<EventRouteScreen> {
       );
     }
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Stack(
         children: [
           FlutterMap(
@@ -697,7 +697,7 @@ class _RouteBottomCard extends StatelessWidget {
         16,
         16 + MediaQuery.viewPaddingOf(context).bottom,
       ),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
@@ -725,7 +725,7 @@ class _RouteBottomCard extends StatelessWidget {
                   color: AppColors.primaryContainer,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.event_rounded,
                   color: AppColors.brandBlueDeep,
                   size: 22,

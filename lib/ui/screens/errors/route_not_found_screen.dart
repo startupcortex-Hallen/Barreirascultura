@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../widgets/app_states.dart';
 
 class RouteNotFoundScreen extends StatelessWidget {
@@ -12,7 +11,7 @@ class RouteNotFoundScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(title: const Text('Pagina nao encontrada')),
       body: AppEmptyState(
         icon: Icons.explore_off_outlined,

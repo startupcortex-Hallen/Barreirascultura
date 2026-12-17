@@ -3,7 +3,9 @@ import 'package:flutter/services.dart';
 
 import 'app.dart';
 import 'core/config/app_config.dart';
+import 'core/theme/app_colors.dart';
 import 'data/supabase_service.dart';
+import 'providers/theme_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +22,8 @@ Future<void> main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+  final initialThemeMode = await ThemeProvider.readSavedMode();
+  AppColors.use(initialThemeMode.palette);
   if (!AppConfig.demoMode) {
     try {
       await SupabaseService.instance.initialize();
@@ -27,5 +31,5 @@ Future<void> main() async {
       debugPrint('Falha ao inicializar Supabase: $error');
     }
   }
-  runApp(const App());
+  runApp(App(initialThemeMode: initialThemeMode));
 }

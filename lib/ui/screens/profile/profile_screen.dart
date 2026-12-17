@@ -19,6 +19,7 @@ import '../../widgets/app_brand_bar.dart';
 import '../../widgets/content_card.dart';
 import '../../widgets/section_header.dart';
 import '../../widgets/status_chip.dart';
+import '../../widgets/theme_mode_sheet.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -223,7 +224,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final profile = auth.profile;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(
         children: [
           AppBrandBar(showAdmin: auth.canModerate),
@@ -252,6 +253,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onEdit: () => _editProfile(auth),
                         ),
                         const SizedBox(height: 14),
+                        const ThemeModeTile(),
+                        const SizedBox(height: 10),
                         _actions(auth),
                         const SizedBox(height: 8),
                         const SectionHeader(
@@ -315,7 +318,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         if (auth.isDemo) ...[
                           const SizedBox(height: 10),
-                          const Text(
+                          Text(
                             'Você está no modo demonstração. Os dados ficam '
                             'somente nesta sessão.',
                             textAlign: TextAlign.center,
@@ -394,10 +397,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             child: Row(
               children: [
-                const Icon(
-                  Icons.verified_user_outlined,
-                  color: AppColors.brandBlue,
-                ),
+                Icon(Icons.verified_user_outlined, color: AppColors.brandBlue),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -434,7 +434,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       child: Column(
         children: [
-          const Icon(Icons.inbox_outlined, color: AppColors.hint, size: 36),
+          Icon(Icons.inbox_outlined, color: AppColors.hint, size: 36),
           const SizedBox(height: 8),
           Text(
             'Nenhuma contribuição enviada ainda.',
@@ -497,7 +497,9 @@ class _GuestProfile extends StatelessWidget {
             height: 1.5,
           ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 20),
+        const ThemeModeTile(),
+        const SizedBox(height: 16),
         ElevatedButton(
           onPressed: () => context.push('/login'),
           child: const Text('Entrar'),
@@ -623,10 +625,7 @@ class _ProfileHeader extends StatelessWidget {
                   children: [
                     RoleChip(label: role.label),
                     if (demo)
-                      const StatusChip(
-                        label: 'DEMO',
-                        color: AppColors.brandBlue,
-                      ),
+                      StatusChip(label: 'DEMO', color: AppColors.brandBlue),
                   ],
                 ),
               ],
@@ -735,7 +734,7 @@ class _SubmissionTile extends StatelessWidget {
                 ],
               )
             else
-              const Icon(
+              Icon(
                 Icons.chevron_right_rounded,
                 color: AppColors.hint,
                 size: 18,

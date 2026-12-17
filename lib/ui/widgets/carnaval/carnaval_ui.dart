@@ -80,6 +80,47 @@ class CarnavalSectionHeader extends StatelessWidget {
   }
 }
 
+class CarnavalBrandStamp extends StatelessWidget {
+  const CarnavalBrandStamp({super.key, this.height = 18});
+
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: height * 0.36,
+        vertical: height * 0.28,
+      ),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.94),
+        borderRadius: BorderRadius.circular(height * 0.34),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.22),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Image.asset(
+        'assets/branding/logo_wordmark.png',
+        height: height,
+        fit: BoxFit.contain,
+        errorBuilder: (_, _, _) => Text(
+          'BARREIRAS CULTURA',
+          style: TextStyle(
+            color: const Color(0xFF0D47A1),
+            fontSize: height * 0.5,
+            fontWeight: FontWeight.w900,
+            letterSpacing: 0.6,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class CarnavalGlassCard extends StatelessWidget {
   const CarnavalGlassCard({
     super.key,

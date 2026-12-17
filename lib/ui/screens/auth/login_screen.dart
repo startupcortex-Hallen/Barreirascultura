@@ -71,7 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
@@ -130,7 +130,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.error_outline_rounded,
                               color: AppColors.error,
                               size: 18,
@@ -139,7 +139,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             Expanded(
                               child: Text(
                                 auth.error!,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: AppColors.error,
                                   fontSize: 11,
                                 ),
@@ -147,7 +147,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             GestureDetector(
                               onTap: auth.clearError,
-                              child: const Icon(
+                              child: Icon(
                                 Icons.close_rounded,
                                 color: AppColors.error,
                                 size: 16,
@@ -232,7 +232,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         label: const Text('Entrar como colaborador demo'),
                       ),
                       const SizedBox(height: 10),
-                      const Text(
+                      Text(
                         'O modo demonstração não usa o Supabase. Os dados são de exemplo.',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: AppColors.hint, fontSize: 10),

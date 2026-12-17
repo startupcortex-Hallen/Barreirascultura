@@ -62,7 +62,7 @@ class SpaceDetailScreen extends StatelessWidget {
     final space = _find(context);
     if (space == null) {
       return Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(title: const Text('Espaco cultural')),
         body: const AppEmptyState(
           icon: Icons.location_city_outlined,
@@ -97,7 +97,7 @@ class SpaceDetailScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
@@ -173,7 +173,7 @@ class SpaceDetailScreen extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.place_outlined,
                         size: 16,
                         color: AppColors.hint,
@@ -208,7 +208,7 @@ class SpaceDetailScreen extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.info_outline_rounded,
                                 size: 18,
                                 color: AppColors.brandGreenLight,
@@ -408,7 +408,7 @@ class _MapCard extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.hint),
+            Icon(Icons.chevron_right_rounded, color: AppColors.hint),
           ],
         ),
       ),

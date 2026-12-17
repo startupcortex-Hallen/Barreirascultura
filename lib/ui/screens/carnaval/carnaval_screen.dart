@@ -11,13 +11,16 @@ import '../../../core/theme/carnaval_colors.dart';
 import '../../../data/carnaval_content.dart';
 import '../../../models/carnaval.dart';
 import '../../widgets/animated_card_entry.dart';
+import '../../widgets/carnaval/carnaval_coverage_section.dart';
 import '../../widgets/carnaval/carnaval_event_card.dart';
 import '../../widgets/carnaval/carnaval_photo_gallery.dart';
 import '../../widgets/carnaval/carnaval_ui.dart';
 import '../../widgets/smart_image.dart';
 
 class CarnavalScreen extends StatefulWidget {
-  const CarnavalScreen({super.key});
+  const CarnavalScreen({super.key, this.initialDay});
+
+  final int? initialDay;
 
   @override
   State<CarnavalScreen> createState() => _CarnavalScreenState();
@@ -26,23 +29,37 @@ class CarnavalScreen extends StatefulWidget {
 class _CarnavalScreenState extends State<CarnavalScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _ambient;
+  final _scroll = ScrollController();
   final _scheduleKey = GlobalKey();
+  final _coverageKey = GlobalKey();
   final _blocksKey = GlobalKey();
   final _galleryKey = GlobalKey();
   final _polosKey = GlobalKey();
   late int _selectedDay;
+  bool _scrolled = false;
 
   @override
   void initState() {
     super.initState();
     _selectedDay = _initialDay();
+    _scroll.addListener(_handleScroll);
     _ambient = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 14),
     )..repeat();
   }
 
+  void _handleScroll() {
+    final next = _scroll.offset > 140;
+    if (next != _scrolled) setState(() => _scrolled = next);
+  }
+
   int _initialDay() {
+    final requested = widget.initialDay;
+    if (requested != null) {
+      final index = carnavalDays.indexWhere((day) => day.day == requested);
+      if (index != -1) return index;
+    }
     final now = DateTime.now();
     if (now.year == 2027 && now.month == 2 && now.day >= 5 && now.day <= 10) {
       return (now.day - 5).clamp(0, carnavalDays.length - 1);
@@ -52,6 +69,8 @@ class _CarnavalScreenState extends State<CarnavalScreen>
 
   @override
   void dispose() {
+    _scroll.removeListener(_handleScroll);
+    _scroll.dispose();
     _ambient.dispose();
     super.dispose();
   }
@@ -99,7 +118,7 @@ class _CarnavalScreenState extends State<CarnavalScreen>
         backgroundColor: CarnavalColors.ink,
         extendBodyBehindAppBar: true,
         appBar: AppBar(
-          backgroundColor: Colors.transparent,
+          backgroundColor: _scrolled ? CarnavalColors.ink : Colors.transparent,
           foregroundColor: Colors.white,
           elevation: 0,
           scrolledUnderElevation: 0,
@@ -127,17 +146,19 @@ class _CarnavalScreenState extends State<CarnavalScreen>
           children: [
             Positioned.fill(child: _CarnavalBackground(animation: _ambient)),
             CustomScrollView(
+              controller: _scroll,
               slivers: [
                 SliverToBoxAdapter(
                   child: _Hero(
                     onSchedule: () => _scrollTo(_scheduleKey),
-                    onMap: () => _openExternal(carnavalPolos.first.mapUrl),
+                    onMap: () => _scrollTo(_polosKey),
                   ),
                 ),
                 SliverToBoxAdapter(
                   child: _ContentWidth(
                     child: _QuickNav(
                       onSchedule: () => _scrollTo(_scheduleKey),
+                      onCoverage: () => _scrollTo(_coverageKey),
                       onBlocks: () => _scrollTo(_blocksKey),
                       onGallery: () => _scrollTo(_galleryKey),
                       onPolos: () => _scrollTo(_polosKey),
@@ -158,6 +179,12 @@ class _CarnavalScreenState extends State<CarnavalScreen>
                         setState(() => _selectedDay = index);
                       },
                     ),
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: _ContentWidth(
+                    key: _coverageKey,
+                    child: const CarnavalCoverageSection(),
                   ),
                 ),
                 SliverToBoxAdapter(
@@ -637,12 +664,14 @@ class _CountdownSeparator extends StatelessWidget {
 class _QuickNav extends StatelessWidget {
   const _QuickNav({
     required this.onSchedule,
+    required this.onCoverage,
     required this.onBlocks,
     required this.onGallery,
     required this.onPolos,
   });
 
   final VoidCallback onSchedule;
+  final VoidCallback onCoverage;
   final VoidCallback onBlocks;
   final VoidCallback onGallery;
   final VoidCallback onPolos;
@@ -650,36 +679,48 @@ class _QuickNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          _QuickChip(
-            icon: Icons.view_agenda_rounded,
-            label: 'Programação',
-            color: CarnavalColors.gold,
-            onTap: onSchedule,
-          ),
-          _QuickChip(
-            icon: Icons.groups_rounded,
-            label: 'Blocos',
-            color: CarnavalColors.pink,
-            onTap: onBlocks,
-          ),
-          _QuickChip(
-            icon: Icons.photo_camera_back_rounded,
-            label: 'Fotos',
-            color: CarnavalColors.orange,
-            onTap: onGallery,
-          ),
-          _QuickChip(
-            icon: Icons.map_rounded,
-            label: 'Polos',
-            color: CarnavalColors.teal,
-            onTap: onPolos,
-          ),
-        ],
+      padding: const EdgeInsets.only(top: 10),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Row(
+          children: [
+            _QuickChip(
+              icon: Icons.view_agenda_rounded,
+              label: 'Programação',
+              color: CarnavalColors.gold,
+              onTap: onSchedule,
+            ),
+            const SizedBox(width: 8),
+            _QuickChip(
+              icon: Icons.qr_code_2_rounded,
+              label: 'Cobertura',
+              color: CarnavalColors.lime,
+              onTap: onCoverage,
+            ),
+            const SizedBox(width: 8),
+            _QuickChip(
+              icon: Icons.groups_rounded,
+              label: 'Blocos',
+              color: CarnavalColors.pink,
+              onTap: onBlocks,
+            ),
+            const SizedBox(width: 8),
+            _QuickChip(
+              icon: Icons.photo_camera_back_rounded,
+              label: 'Acervo',
+              color: CarnavalColors.orange,
+              onTap: onGallery,
+            ),
+            const SizedBox(width: 8),
+            _QuickChip(
+              icon: Icons.map_rounded,
+              label: 'Polos',
+              color: CarnavalColors.teal,
+              onTap: onPolos,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -1282,7 +1323,7 @@ class _GallerySection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const CarnavalSectionHeader(
-          eyebrow: 'Sessão de fotos',
+          eyebrow: 'Acervo de fotos',
           title: 'Cores que contam histórias',
           subtitle:
               'O Carnaval de Barreiras e o encontro de blocos que prepara 2027.',

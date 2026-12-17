@@ -92,7 +92,7 @@ class EventMapPreview extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.place_outlined,
                   size: 17,
                   color: AppColors.brandGreenLight,

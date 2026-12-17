@@ -42,7 +42,7 @@ class _AdminScreenState extends State<AdminScreen> {
     final auth = context.watch<AuthProvider>();
     if (!auth.isAuthenticated) {
       return Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(title: const Text('Painel administrativo')),
         body: const AppEmptyState(
           icon: Icons.lock_outline_rounded,
@@ -53,7 +53,7 @@ class _AdminScreenState extends State<AdminScreen> {
     }
     if (!auth.canModerate) {
       return Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(title: const Text('Painel administrativo')),
         body: const AppEmptyState(
           icon: Icons.block_rounded,
@@ -81,7 +81,7 @@ class _AdminScreenState extends State<AdminScreen> {
     return DefaultTabController(
       length: tabs.length,
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           title: const Text('Painel Barreiras Cultura'),
           actions: [
@@ -381,7 +381,7 @@ class _OverviewTab extends StatelessWidget {
             ListTile(
               contentPadding: EdgeInsets.zero,
               dense: true,
-              leading: const Icon(
+              leading: Icon(
                 Icons.fact_check_outlined,
                 color: AppColors.brandGreenLight,
               ),
@@ -558,7 +558,7 @@ class _ModerationTab extends StatelessWidget {
                       label: const Text('Rejeitar'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.error,
-                        side: const BorderSide(color: AppColors.error),
+                        side: BorderSide(color: AppColors.error),
                       ),
                     ),
                   ),
@@ -926,7 +926,7 @@ class _HomeTab extends StatelessWidget {
         for (final banner in admin.homeBanners)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(
+            leading: Icon(
               Icons.view_carousel_rounded,
               color: AppColors.brandGreenLight,
             ),
@@ -944,7 +944,7 @@ class _HomeTab extends StatelessWidget {
                 ),
                 IconButton(
                   onPressed: () => _deleteBanner(context, banner),
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.delete_outline_rounded,
                     size: 18,
                     color: AppColors.error,
@@ -1013,7 +1013,7 @@ class _HomeTab extends StatelessWidget {
         for (final collection in admin.collections)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(
+            leading: Icon(
               Icons.collections_bookmark_outlined,
               color: AppColors.brandGreenLight,
             ),
@@ -1724,7 +1724,7 @@ class _ContentTab extends StatelessWidget {
                           ),
                           IconButton(
                             onPressed: item.onDelete,
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.delete_outline_rounded,
                               size: 18,
                               color: AppColors.error,

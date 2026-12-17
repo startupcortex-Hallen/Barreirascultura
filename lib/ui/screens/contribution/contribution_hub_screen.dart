@@ -19,7 +19,7 @@ class ContributionHubScreen extends StatelessWidget {
     final project = params['project'] ?? '';
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(
         children: [
           const AppBrandBar(),
@@ -27,16 +27,14 @@ class ContributionHubScreen extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 18, 16, 110),
               children: [
-                const Center(
-                  child: BrandLogo(size: 64, showName: true),
-                ),
+                const Center(child: BrandLogo(size: 64, showName: true)),
                 const SizedBox(height: 18),
                 Text(
                   'Contribua com o acervo',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w900,
-                      ),
+                    fontWeight: FontWeight.w900,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -46,9 +44,9 @@ class ContributionHubScreen extends StatelessWidget {
                   'publicado.',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.secondaryText,
-                        height: 1.55,
-                      ),
+                    color: AppColors.secondaryText,
+                    height: 1.55,
+                  ),
                 ),
                 const SizedBox(height: 22),
                 if (!auth.isAuthenticated)
@@ -61,7 +59,7 @@ class ContributionHubScreen extends StatelessWidget {
                     ),
                     child: Column(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.lock_outline_rounded,
                           color: AppColors.brandGreenLight,
                           size: 30,
@@ -92,7 +90,7 @@ class ContributionHubScreen extends StatelessWidget {
                     ),
                     child: Column(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.verified_user_outlined,
                           color: AppColors.brandBlue,
                           size: 30,
@@ -100,9 +98,8 @@ class ContributionHubScreen extends StatelessWidget {
                         const SizedBox(height: 8),
                         Text(
                           'Sua conta está como visitante.',
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w800,
-                              ),
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(fontWeight: FontWeight.w800),
                         ),
                         const SizedBox(height: 6),
                         Text(
@@ -110,7 +107,8 @@ class ContributionHubScreen extends StatelessWidget {
                           'à administração a permissão de colaborador ou gestor '
                           'de entidade.',
                           textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
                                 color: AppColors.secondaryText,
                                 height: 1.5,
                               ),
@@ -125,9 +123,8 @@ class ContributionHubScreen extends StatelessWidget {
                     description:
                         'Cadastre a história, a categoria, a localização e os '
                         'contatos do seu grupo.',
-                    onTap: () => context.push(
-                      '/contribuir/entidade?category=$category',
-                    ),
+                    onTap: () =>
+                        context.push('/contribuir/entidade?category=$category'),
                   ),
                   _ContributionCard(
                     icon: Icons.folder_rounded,
@@ -165,9 +162,8 @@ class ContributionHubScreen extends StatelessWidget {
                     description:
                         'Cadastre praças, centros culturais, ateliês, pistas e '
                         'outros lugares de prática cultural.',
-                    onTap: () => context.push(
-                      '/contribuir/espaco?category=$category',
-                    ),
+                    onTap: () =>
+                        context.push('/contribuir/espaco?category=$category'),
                   ),
                   _ContributionCard(
                     icon: Icons.person_rounded,
@@ -175,9 +171,8 @@ class ContributionHubScreen extends StatelessWidget {
                     description:
                         'Apresente artistas, mestres, produtores e agentes que '
                         'atuam na cultura de Barreiras.',
-                    onTap: () => context.push(
-                      '/contribuir/artista?category=$category',
-                    ),
+                    onTap: () =>
+                        context.push('/contribuir/artista?category=$category'),
                   ),
                   const SizedBox(height: 12),
                   Container(
@@ -192,7 +187,7 @@ class ContributionHubScreen extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.verified_user_outlined,
                           color: AppColors.brandBlue,
                           size: 18,
@@ -203,9 +198,7 @@ class ContributionHubScreen extends StatelessWidget {
                             'Conteúdos enviados ficam como pendentes até a '
                             'aprovação de um moderador. Você pode acompanhar '
                             'o status em seu perfil.',
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelSmall
+                            style: Theme.of(context).textTheme.labelSmall
                                 ?.copyWith(
                                   color: AppColors.secondaryText,
                                   height: 1.5,
@@ -271,24 +264,21 @@ class _ContributionCard extends StatelessWidget {
                     Text(
                       title,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w800,
-                          ),
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                     const SizedBox(height: 3),
                     Text(
                       description,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: AppColors.secondaryText,
-                            height: 1.4,
-                          ),
+                        color: AppColors.secondaryText,
+                        height: 1.4,
+                      ),
                     ),
                   ],
                 ),
               ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: AppColors.hint,
-              ),
+              Icon(Icons.chevron_right_rounded, color: AppColors.hint),
             ],
           ),
         ),

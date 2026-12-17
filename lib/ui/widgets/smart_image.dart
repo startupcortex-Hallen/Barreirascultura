@@ -19,14 +19,15 @@ class SmartImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final address = url?.trim();
-    if (address == null || address.isEmpty) return _fallback();
+    if (address == null || address.isEmpty) return _fallback(isDark);
     if (address.startsWith('assets/')) {
       return Image.asset(
         address,
         fit: fit,
         alignment: alignment,
-        errorBuilder: (_, _, _) => _fallback(),
+        errorBuilder: (_, _, _) => _fallback(isDark),
       );
     }
     return CachedNetworkImage(
@@ -44,13 +45,13 @@ class SmartImage extends StatelessWidget {
           ),
         ),
       ),
-      errorWidget: (_, _, _) => _fallback(),
+      errorWidget: (_, _, _) => _fallback(isDark),
     );
   }
 
-  Widget _fallback() {
+  Widget _fallback(bool isDark) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -58,7 +59,11 @@ class SmartImage extends StatelessWidget {
         ),
       ),
       alignment: Alignment.center,
-      child: Icon(fallbackIcon, color: AppColors.brandWhite, size: 34),
+      child: Icon(
+        fallbackIcon,
+        color: isDark ? AppColors.brandGreenSoft : AppColors.brandWhite,
+        size: 34,
+      ),
     );
   }
 }

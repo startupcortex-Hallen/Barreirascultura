@@ -14,11 +14,7 @@ import '../../widgets/form_scaffold.dart';
 import '../../widgets/image_url_field.dart';
 
 class EntityFormScreen extends StatefulWidget {
-  const EntityFormScreen({
-    super.key,
-    this.entity,
-    this.adminMode = false,
-  });
+  const EntityFormScreen({super.key, this.entity, this.adminMode = false});
 
   final CulturalEntity? entity;
   final bool adminMode;
@@ -65,9 +61,7 @@ class _EntityFormScreenState extends State<EntityFormScreen> {
     _address = TextEditingController(text: entity?.address ?? '');
     _neighborhood = TextEditingController(text: entity?.neighborhood ?? '');
     _district = TextEditingController(text: entity?.district ?? 'Barreiras');
-    _latitude = TextEditingController(
-      text: entity?.latitude?.toString() ?? '',
-    );
+    _latitude = TextEditingController(text: entity?.latitude?.toString() ?? '');
     _longitude = TextEditingController(
       text: entity?.longitude?.toString() ?? '',
     );
@@ -117,8 +111,9 @@ class _EntityFormScreenState extends State<EntityFormScreen> {
       coverUrl: _cover.text.trim().isEmpty ? null : _cover.text.trim(),
       contact: _contact.text.trim().isEmpty ? null : _contact.text.trim(),
       email: _email.text.trim().isEmpty ? null : _email.text.trim(),
-      instagramUrl:
-          _instagram.text.trim().isEmpty ? null : _instagram.text.trim(),
+      instagramUrl: _instagram.text.trim().isEmpty
+          ? null
+          : _instagram.text.trim(),
       youtubeUrl: _youtube.text.trim().isEmpty ? null : _youtube.text.trim(),
       whatsapp: _whatsapp.text.trim().isEmpty ? null : _whatsapp.text.trim(),
       address: _address.text.trim().isEmpty ? null : _address.text.trim(),
@@ -152,7 +147,7 @@ class _EntityFormScreenState extends State<EntityFormScreen> {
       context.pop();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Não foi possível salvar a entidade.'),
           backgroundColor: AppColors.error,
         ),
@@ -163,7 +158,8 @@ class _EntityFormScreenState extends State<EntityFormScreen> {
   @override
   Widget build(BuildContext context) {
     final catalog = context.watch<CatalogProvider>();
-    final saving = context.watch<SubmissionProvider>().saving ||
+    final saving =
+        context.watch<SubmissionProvider>().saving ||
         context.watch<AdminProvider>().saving;
     return FormScreenScaffold(
       title: widget.entity == null ? 'Nova entidade' : 'Editar entidade',
@@ -188,10 +184,7 @@ class _EntityFormScreenState extends State<EntityFormScreen> {
           decoration: formDecoration('Area cultural'),
           items: [
             for (final category in catalog.categories)
-              DropdownMenuItem(
-                value: category.id,
-                child: Text(category.name),
-              ),
+              DropdownMenuItem(value: category.id, child: Text(category.name)),
           ],
           onChanged: (value) => setState(() => _categoryId = value),
         ),
@@ -200,10 +193,8 @@ class _EntityFormScreenState extends State<EntityFormScreen> {
           controller: _description,
           maxLines: 4,
           decoration: formDecoration('Descrição curta'),
-          validator: (value) => Validators.requiredText(
-            value,
-            label: 'a descrição',
-          ),
+          validator: (value) =>
+              Validators.requiredText(value, label: 'a descrição'),
         ),
         const FormGap(),
         TextFormField(
@@ -285,8 +276,9 @@ class _EntityFormScreenState extends State<EntityFormScreen> {
             Expanded(
               child: TextFormField(
                 controller: _latitude,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: formDecoration('Latitude'),
               ),
             ),
@@ -294,8 +286,9 @@ class _EntityFormScreenState extends State<EntityFormScreen> {
             Expanded(
               child: TextFormField(
                 controller: _longitude,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: formDecoration('Longitude'),
               ),
             ),
@@ -316,9 +309,12 @@ class _EntityFormScreenState extends State<EntityFormScreen> {
           ),
         ] else ...[
           const SizedBox(height: 18),
-          const Text(
+          Text(
             'Seu envio ficará pendente até a aprovação de um moderador.',
-            style: TextStyle(color: AppColors.hint, fontSize: 10),
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: AppColors.hint,
+              fontSize: 10,
+            ),
           ),
         ],
       ],

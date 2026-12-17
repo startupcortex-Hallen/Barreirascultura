@@ -41,7 +41,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
     final catalog = context.watch<CatalogProvider>();
     final items = _items(catalog);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(
         children: [
           const AppBrandBar(),
@@ -56,15 +56,15 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       Text(
                         'Acervo cultural',
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.w900,
-                            ),
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         'Vídeos, entrevistas, documentários, fotografias e memórias.',
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                              color: AppColors.secondaryText,
-                            ),
+                          color: AppColors.secondaryText,
+                        ),
                       ),
                     ],
                   ),
@@ -81,59 +81,49 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
               child: catalog.loading && catalog.media.isEmpty
                   ? const Center(child: CircularProgressIndicator())
                   : items.isEmpty
-                      ? ListView(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          children: [
-                            SizedBox(
-                              height:
-                                  MediaQuery.sizeOf(context).height * 0.5,
-                              child: const AppEmptyState(
-                                icon: Icons.video_library_outlined,
-                                title: 'Acervo em construção',
-                                message:
-                                    'Os registros aprovados aparecerão aqui.',
-                              ),
-                            ),
-                          ],
-                        )
-                      : LayoutBuilder(
-                          builder: (context, constraints) {
-                            final cardWidth =
-                                (constraints.maxWidth - 42) / 2;
-                            final cardHeight = cardWidth * 1.5;
-                            return GridView.builder(
-                              padding: const EdgeInsets.fromLTRB(
-                                16,
-                                10,
-                                16,
-                                110,
-                              ),
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
+                  ? ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      children: [
+                        SizedBox(
+                          height: MediaQuery.sizeOf(context).height * 0.5,
+                          child: const AppEmptyState(
+                            icon: Icons.video_library_outlined,
+                            title: 'Acervo em construção',
+                            message: 'Os registros aprovados aparecerão aqui.',
+                          ),
+                        ),
+                      ],
+                    )
+                  : LayoutBuilder(
+                      builder: (context, constraints) {
+                        final cardWidth = (constraints.maxWidth - 42) / 2;
+                        final cardHeight = cardWidth * 1.5;
+                        return GridView.builder(
+                          padding: const EdgeInsets.fromLTRB(16, 10, 16, 110),
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
                                 mainAxisSpacing: 10,
                                 crossAxisSpacing: 10,
                                 childAspectRatio: cardWidth / cardHeight,
                               ),
-                              itemCount: items.length,
-                              itemBuilder: (context, index) {
-                                final item = items[index];
-                                return AnimatedCardEntry(
-                                  index: index,
-                                  animate: index < 8,
-                                  child: ContentCard(
-                                    entry: CatalogEntry.fromMedia(item),
-                                    width: cardWidth,
-                                    height: cardHeight,
-                                    onTap: () => context.push(
-                                      '/midia/${item.id}',
-                                    ),
-                                  ),
-                                );
-                              },
+                          itemCount: items.length,
+                          itemBuilder: (context, index) {
+                            final item = items[index];
+                            return AnimatedCardEntry(
+                              index: index,
+                              animate: index < 8,
+                              child: ContentCard(
+                                entry: CatalogEntry.fromMedia(item),
+                                width: cardWidth,
+                                height: cardHeight,
+                                onTap: () => context.push('/midia/${item.id}'),
+                              ),
                             );
                           },
-                        ),
+                        );
+                      },
+                    ),
             ),
           ),
         ],

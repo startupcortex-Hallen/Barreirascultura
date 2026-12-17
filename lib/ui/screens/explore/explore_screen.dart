@@ -69,7 +69,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     final catalog = context.watch<CatalogProvider>();
     final results = _results(catalog);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(
         children: [
           const AppBrandBar(),
@@ -84,8 +84,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
             child: catalog.loading && catalog.categories.isEmpty
                 ? const Center(child: CircularProgressIndicator())
                 : _hasFilter
-                    ? _buildResults(results)
-                    : _buildDiscovery(catalog),
+                ? _buildResults(results)
+                : _buildDiscovery(catalog),
           ),
         ],
       ),
@@ -103,9 +103,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
             results.isEmpty
                 ? 'Nenhum resultado'
                 : '${results.length} resultado${results.length == 1 ? '' : 's'}',
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: AppColors.secondaryText,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.labelSmall?.copyWith(color: AppColors.secondaryText),
           ),
         ),
         Expanded(
@@ -147,9 +147,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           child: Text(
             'Áreas culturais',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w900,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
           ),
         ),
         for (final category in catalog.categories)
@@ -165,9 +165,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
             padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
             child: Text(
               'Em destaque no acervo',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w900,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
             ),
           ),
           for (var index = 0; index < featured.length; index++)
@@ -318,9 +318,7 @@ class _CategoryTile extends StatelessWidget {
                               category.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleSmall
+                              style: Theme.of(context).textTheme.titleSmall
                                   ?.copyWith(fontWeight: FontWeight.w800),
                             ),
                           ),
@@ -332,15 +330,15 @@ class _CategoryTile extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                              color: AppColors.secondaryText,
-                              height: 1.4,
-                            ),
+                          color: AppColors.secondaryText,
+                          height: 1.4,
+                        ),
                       ),
                     ],
                   ),
                 ),
               ),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(right: 10),
                 child: Icon(
                   Icons.chevron_right_rounded,
@@ -438,7 +436,7 @@ class _ResultTile extends StatelessWidget {
                         if (entry.status != ContentStatus.approved)
                           Text(
                             entry.status.label,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.brandGreenLight,
                               fontSize: 8,
                               fontWeight: FontWeight.w700,
@@ -452,9 +450,9 @@ class _ResultTile extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w800,
-                            height: 1.2,
-                          ),
+                        fontWeight: FontWeight.w800,
+                        height: 1.2,
+                      ),
                     ),
                     if (entry.subtitle != null) ...[
                       const SizedBox(height: 3),
@@ -463,9 +461,9 @@ class _ResultTile extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                              color: AppColors.brandGreenLight,
-                              fontSize: 9,
-                            ),
+                          color: AppColors.brandGreenLight,
+                          fontSize: 9,
+                        ),
                       ),
                     ],
                     if (entry.description != null) ...[
@@ -475,31 +473,24 @@ class _ResultTile extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: AppColors.secondaryText,
-                              fontSize: 10,
-                              height: 1.35,
-                            ),
+                          color: AppColors.secondaryText,
+                          fontSize: 10,
+                          height: 1.35,
+                        ),
                       ),
                     ],
                     if (entry.meta != null) ...[
                       const SizedBox(height: 5),
                       Text(
                         entry.meta!,
-                        style: const TextStyle(
-                          color: AppColors.hint,
-                          fontSize: 9,
-                        ),
+                        style: TextStyle(color: AppColors.hint, fontSize: 9),
                       ),
                     ],
                   ],
                 ),
               ),
             ),
-            const Icon(
-              Icons.chevron_right_rounded,
-              color: AppColors.hint,
-              size: 18,
-            ),
+            Icon(Icons.chevron_right_rounded, color: AppColors.hint, size: 18),
           ],
         ),
       ),

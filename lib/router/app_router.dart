@@ -13,6 +13,7 @@ import '../ui/screens/admin/admin_screen.dart';
 import '../ui/screens/artist/artist_detail_screen.dart';
 import '../ui/screens/auth/login_screen.dart';
 import '../ui/screens/auth/register_screen.dart';
+import '../ui/screens/carnaval/carnaval_photo_screen.dart';
 import '../ui/screens/carnaval/carnaval_screen.dart';
 import '../ui/screens/catalog/catalog_list_screen.dart';
 import '../ui/screens/catalog/categories_screen.dart';
@@ -78,7 +79,14 @@ class AppRouter {
         GoRoute(path: '/', builder: (context, state) => const MainShell()),
         GoRoute(
           path: '/carnaval',
-          builder: (context, state) => const CarnavalScreen(),
+          builder: (context, state) => CarnavalScreen(
+            initialDay: int.tryParse(state.uri.queryParameters['dia'] ?? ''),
+          ),
+        ),
+        GoRoute(
+          path: '/carnaval/foto/:id',
+          builder: (context, state) =>
+              CarnavalPhotoScreen(photoId: state.pathParameters['id'] ?? ''),
         ),
         GoRoute(
           path: '/login',

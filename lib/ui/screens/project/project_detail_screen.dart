@@ -55,7 +55,7 @@ class ProjectDetailScreen extends StatelessWidget {
     final project = _find(context);
     if (project == null) {
       return Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(title: const Text('Projeto')),
         body: const AppEmptyState(
           icon: Icons.folder_outlined,
@@ -92,7 +92,7 @@ class ProjectDetailScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
@@ -171,7 +171,7 @@ class ProjectDetailScreen extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.groups_rounded,
                             size: 14,
                             color: AppColors.brandGreenLight,
@@ -185,7 +185,7 @@ class ProjectDetailScreen extends StatelessWidget {
                                   fontWeight: FontWeight.w700,
                                 ),
                           ),
-                          const Icon(
+                          Icon(
                             Icons.chevron_right_rounded,
                             size: 14,
                             color: AppColors.brandGreenLight,
@@ -201,7 +201,7 @@ class ProjectDetailScreen extends StatelessWidget {
                   const SizedBox(height: 14),
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.calendar_month_outlined,
                         size: 15,
                         color: AppColors.hint,
@@ -219,7 +219,7 @@ class ProjectDetailScreen extends StatelessWidget {
                     const SizedBox(height: 6),
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.place_outlined,
                           size: 15,
                           color: AppColors.hint,

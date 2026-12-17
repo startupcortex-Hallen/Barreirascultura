@@ -44,7 +44,7 @@ class ImageCreditLine extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
-              child: const Text(
+              child: Text(
                 'Ver fonte',
                 style: TextStyle(color: AppColors.brandGreenLight, fontSize: 9),
               ),

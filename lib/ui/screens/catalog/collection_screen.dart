@@ -26,7 +26,7 @@ class CollectionScreen extends StatelessWidget {
         if (!entry.playable) entry.imageUrl ?? '',
     ];
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(title: Text(collection?.title ?? 'Coleção')),
       body: CustomScrollView(
         slivers: [

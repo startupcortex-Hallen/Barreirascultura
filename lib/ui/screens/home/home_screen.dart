@@ -85,7 +85,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final catalog = context.watch<CatalogProvider>();
     final auth = context.watch<AuthProvider>();
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(
         children: [
           AppBrandBar(showAdmin: auth.canModerate),
@@ -555,7 +555,7 @@ class _Footer extends StatelessWidget {
                   color: AppColors.primary.withValues(alpha: 0.3),
                 ),
               ),
-              child: const Text(
+              child: Text(
                 'MODO DEMONSTRACAO - dados de exemplo',
                 style: TextStyle(
                   color: AppColors.onPrimaryContainer,

@@ -343,6 +343,113 @@ const List<CarnavalPolo> carnavalPolos = [
   ),
 ];
 
+const String carnavalPublicBaseUrl =
+    'https://startupcortex-hallen.github.io/Barreirascultura';
+
+String carnavalPhotoUrl(String id) =>
+    '$carnavalPublicBaseUrl/#/carnaval/foto/$id';
+
+const List<CarnavalCoveragePhoto> carnavalCoveragePhotos = [
+  CarnavalCoveragePhoto(
+    id: 'abertura-no-circuito-05',
+    day: 5,
+    title: 'Abertura no circuito',
+    caption: 'Foliões chegando para a primeira noite do Barreiras Folia.',
+    image: carnavalHeroImage,
+    credit: carnavalHeroCredit,
+    poloName: 'Circuito Zé de Hermes',
+  ),
+  CarnavalCoveragePhoto(
+    id: 'encontro-de-blocos-05',
+    day: 5,
+    title: 'Encontro de blocos',
+    caption: 'Registro do encontro que abriu o Carnaval Cultural.',
+    image: 'assets/carnaval/encontro_blocos_01.jpg',
+    credit: 'Dircom/PMB • Prefeitura de Barreiras',
+    poloName: 'Centro Histórico',
+  ),
+  CarnavalCoveragePhoto(
+    id: 'cortejo-pelos-casaroes-06',
+    day: 6,
+    title: 'Cortejo pelos casarões',
+    caption: 'Blocos tradicionais tomando as ruas do Centro Histórico.',
+    image: carnavalSecondaryImage,
+    credit: carnavalSecondaryCredit,
+    poloName: 'Centro Histórico',
+  ),
+  CarnavalCoveragePhoto(
+    id: 'noite-do-palco-06',
+    day: 6,
+    title: 'Noite no palco principal',
+    caption: 'Público reunido no circuito para dançar até tarde.',
+    image: carnavalHeroImage,
+    credit: carnavalHeroCredit,
+    poloName: 'Circuito Zé de Hermes',
+  ),
+  CarnavalCoveragePhoto(
+    id: 'folia-da-inclusao-07',
+    day: 7,
+    title: 'Folia da inclusão',
+    caption: 'Famílias e blocos infantis ocupando o Centro Histórico.',
+    image: 'assets/carnaval/encontro_blocos_03.jpg',
+    credit: 'Dircom/PMB • Prefeitura de Barreiras',
+    poloName: 'Centro Histórico',
+  ),
+  CarnavalCoveragePhoto(
+    id: 'vozes-de-barreiras-07',
+    day: 7,
+    title: 'Noite das vozes de Barreiras',
+    caption: 'Artistas da terra no palco do Circuito Zé de Hermes.',
+    image: carnavalCatedralImage,
+    credit: 'Wesley Melo • CC BY-SA 4.0',
+    poloName: 'Circuito Zé de Hermes',
+  ),
+  CarnavalCoveragePhoto(
+    id: 'percussoes-da-bahia-08',
+    day: 8,
+    title: 'Percussão e dança popular',
+    caption: 'Ritmos da Bahia reunidos em uma noite de encontro.',
+    image: 'assets/carnaval/encontro_blocos_02.jpg',
+    credit: 'Dircom/PMB • Prefeitura de Barreiras',
+    poloName: 'Centro Histórico',
+  ),
+  CarnavalCoveragePhoto(
+    id: 'grande-encontro-09',
+    day: 9,
+    title: 'Grande encontro de blocos',
+    caption: 'A despedida do Folia 2027 no coração da cidade.',
+    image: carnavalHeroImage,
+    credit: carnavalHeroCredit,
+    poloName: 'Circuito Zé de Hermes',
+  ),
+];
+
+CarnavalCoveragePhoto? carnavalCoveragePhotoById(String id) {
+  for (final photo in carnavalCoveragePhotos) {
+    if (photo.id == id) return photo;
+  }
+  return null;
+}
+
+List<CarnavalCoveragePhoto> carnavalCoverageForDay(int? day) {
+  if (day == null) return carnavalCoveragePhotos;
+  return carnavalCoveragePhotos.where((photo) => photo.day == day).toList();
+}
+
+CarnavalDay? carnavalDayByNumber(int day) {
+  for (final item in carnavalDays) {
+    if (item.day == day) return item;
+  }
+  return null;
+}
+
+CarnavalPolo? carnavalPoloByName(String name) {
+  for (final polo in carnavalPolos) {
+    if (polo.name == name) return polo;
+  }
+  return null;
+}
+
 const String carnavalTributeTitle = 'Memória do Folia';
 const String carnavalTributeName = 'Bené Setenta';
 const String carnavalTributeText =

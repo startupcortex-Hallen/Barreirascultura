@@ -82,6 +82,28 @@ class CarnavalPhoto {
   bool get isAsset => !image.startsWith('http');
 }
 
+class CarnavalCoveragePhoto {
+  const CarnavalCoveragePhoto({
+    required this.id,
+    required this.day,
+    required this.title,
+    required this.caption,
+    required this.image,
+    required this.credit,
+    required this.poloName,
+  });
+
+  final String id;
+  final int day;
+  final String title;
+  final String caption;
+  final String image;
+  final String credit;
+  final String poloName;
+
+  bool get isAsset => !image.startsWith('http');
+}
+
 class CarnavalPolo {
   const CarnavalPolo({
     required this.name,

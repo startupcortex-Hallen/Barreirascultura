@@ -14,11 +14,7 @@ import '../../widgets/form_scaffold.dart';
 import '../../widgets/image_url_field.dart';
 
 class ArtistFormScreen extends StatefulWidget {
-  const ArtistFormScreen({
-    super.key,
-    this.artist,
-    this.adminMode = false,
-  });
+  const ArtistFormScreen({super.key, this.artist, this.adminMode = false});
 
   final CulturalArtist? artist;
   final bool adminMode;
@@ -82,8 +78,9 @@ class _ArtistFormScreenState extends State<ArtistFormScreen> {
       categoryId: _categoryId,
       photoUrl: _photo.text.trim().isEmpty ? null : _photo.text.trim(),
       contact: _contact.text.trim().isEmpty ? null : _contact.text.trim(),
-      instagramUrl:
-          _instagram.text.trim().isEmpty ? null : _instagram.text.trim(),
+      instagramUrl: _instagram.text.trim().isEmpty
+          ? null
+          : _instagram.text.trim(),
       status: widget.adminMode ? _status : ContentStatus.pending,
       imageCredit: widget.artist?.imageCredit,
       imageSourceUrl: widget.artist?.imageSourceUrl,
@@ -108,7 +105,7 @@ class _ArtistFormScreenState extends State<ArtistFormScreen> {
       context.pop();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Não foi possível salvar o artista.'),
           backgroundColor: AppColors.error,
         ),
@@ -119,7 +116,8 @@ class _ArtistFormScreenState extends State<ArtistFormScreen> {
   @override
   Widget build(BuildContext context) {
     final catalog = context.watch<CatalogProvider>();
-    final saving = context.watch<SubmissionProvider>().saving ||
+    final saving =
+        context.watch<SubmissionProvider>().saving ||
         context.watch<AdminProvider>().saving;
     return FormScreenScaffold(
       title: widget.artist == null ? 'Novo artista' : 'Editar artista',

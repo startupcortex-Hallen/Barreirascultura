@@ -84,15 +84,15 @@ class _MediaDetailScreenState extends State<MediaDetailScreen> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Scaffold(
-        backgroundColor: AppColors.background,
+      return Scaffold(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: Center(child: CircularProgressIndicator()),
       );
     }
     final media = _media;
     if (media == null) {
       return Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(title: const Text('Registro cultural')),
         body: const AppEmptyState(
           icon: Icons.video_library_outlined,
@@ -128,7 +128,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen> {
     ];
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
@@ -271,7 +271,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen> {
                         children: [
                           Row(
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.menu_book_outlined,
                                 size: 18,
                                 color: AppColors.brandGreenLight,
@@ -388,7 +388,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen> {
       children: [
         Icon(icon, size: 14, color: AppColors.hint),
         const SizedBox(width: 4),
-        Text(text, style: const TextStyle(color: AppColors.hint, fontSize: 11)),
+        Text(text, style: TextStyle(color: AppColors.hint, fontSize: 11)),
       ],
     );
   }
@@ -410,11 +410,7 @@ class _StatusNotice extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.info_outline_rounded,
-            color: AppColors.warning,
-            size: 18,
-          ),
+          Icon(Icons.info_outline_rounded, color: AppColors.warning, size: 18),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

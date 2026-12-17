@@ -14,11 +14,7 @@ import '../../widgets/form_scaffold.dart';
 import '../../widgets/image_url_field.dart';
 
 class ProjectFormScreen extends StatefulWidget {
-  const ProjectFormScreen({
-    super.key,
-    this.project,
-    this.adminMode = false,
-  });
+  const ProjectFormScreen({super.key, this.project, this.adminMode = false});
 
   final CulturalProject? project;
   final bool adminMode;
@@ -55,10 +51,12 @@ class _ProjectFormScreenState extends State<ProjectFormScreen> {
     _cover = TextEditingController(text: project?.coverUrl ?? '');
     _location = TextEditingController(text: project?.location ?? '');
     _neighborhood = TextEditingController(text: project?.neighborhood ?? '');
-    _latitude =
-        TextEditingController(text: project?.latitude?.toString() ?? '');
-    _longitude =
-        TextEditingController(text: project?.longitude?.toString() ?? '');
+    _latitude = TextEditingController(
+      text: project?.latitude?.toString() ?? '',
+    );
+    _longitude = TextEditingController(
+      text: project?.longitude?.toString() ?? '',
+    );
     _collaborators = TextEditingController(
       text: project?.collaborators.join(', ') ?? '',
     );
@@ -162,7 +160,7 @@ class _ProjectFormScreenState extends State<ProjectFormScreen> {
       context.pop();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Não foi possível salvar o projeto.'),
           backgroundColor: AppColors.error,
         ),
@@ -173,7 +171,8 @@ class _ProjectFormScreenState extends State<ProjectFormScreen> {
   @override
   Widget build(BuildContext context) {
     final catalog = context.watch<CatalogProvider>();
-    final saving = context.watch<SubmissionProvider>().saving ||
+    final saving =
+        context.watch<SubmissionProvider>().saving ||
         context.watch<AdminProvider>().saving;
     return FormScreenScaffold(
       title: widget.project == null ? 'Novo projeto' : 'Editar projeto',
@@ -199,10 +198,7 @@ class _ProjectFormScreenState extends State<ProjectFormScreen> {
           decoration: formDecoration('Area cultural'),
           items: [
             for (final category in catalog.categories)
-              DropdownMenuItem(
-                value: category.id,
-                child: Text(category.name),
-              ),
+              DropdownMenuItem(value: category.id, child: Text(category.name)),
           ],
           onChanged: (value) => setState(() => _categoryId = value),
         ),
@@ -216,10 +212,7 @@ class _ProjectFormScreenState extends State<ProjectFormScreen> {
               child: Text('Sem entidade vinculada'),
             ),
             for (final entity in catalog.entities)
-              DropdownMenuItem(
-                value: entity.id,
-                child: Text(entity.name),
-              ),
+              DropdownMenuItem(value: entity.id, child: Text(entity.name)),
           ],
           onChanged: (value) => setState(() => _entityId = value),
         ),
@@ -285,8 +278,9 @@ class _ProjectFormScreenState extends State<ProjectFormScreen> {
             Expanded(
               child: TextFormField(
                 controller: _latitude,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: formDecoration('Latitude'),
               ),
             ),
@@ -294,8 +288,9 @@ class _ProjectFormScreenState extends State<ProjectFormScreen> {
             Expanded(
               child: TextFormField(
                 controller: _longitude,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: formDecoration('Longitude'),
               ),
             ),

@@ -81,7 +81,7 @@ class _DetailHeroCarouselState extends State<DetailHeroCarousel> {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(18),
         child: Container(
-          color: AppColors.surface,
+          color: Theme.of(context).colorScheme.surface,
           child: images.isEmpty
               ? Center(
                   child: Icon(

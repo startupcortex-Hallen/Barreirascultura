@@ -118,7 +118,7 @@ class _MediaFormScreenState extends State<MediaFormScreen> {
     final videoId = YoutubeUrl.extractId(_youtube.text);
     if (_kind.isPlayable && videoId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
             'Informe uma URL ou ID válido do YouTube para vídeos, entrevistas '
             'e documentários.',
@@ -178,7 +178,7 @@ class _MediaFormScreenState extends State<MediaFormScreen> {
       context.pop();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Não foi possível salvar o registro.'),
           backgroundColor: AppColors.error,
         ),

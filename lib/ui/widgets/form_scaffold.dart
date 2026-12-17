@@ -23,7 +23,7 @@ class FormScreenScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(title: Text(title)),
       body: SafeArea(
         child: Form(
@@ -81,18 +81,18 @@ class FormSection extends StatelessWidget {
               Text(
                 title,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.brandGreenLight,
-                    ),
+                  fontWeight: FontWeight.w900,
+                  color: AppColors.brandGreenLight,
+                ),
               ),
               if (subtitle != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
                   child: Text(
                     subtitle!,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AppColors.hint,
-                        ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelSmall?.copyWith(color: AppColors.hint),
                   ),
                 ),
             ],

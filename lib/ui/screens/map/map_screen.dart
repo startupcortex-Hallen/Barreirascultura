@@ -121,7 +121,7 @@ class _MapScreenState extends State<MapScreen> {
     final catalog = context.watch<CatalogProvider>();
     final points = _points(catalog);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(
         children: [
           const AppBrandBar(),
@@ -718,7 +718,7 @@ class _SelectedCard extends StatelessWidget {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.route_rounded,
                     size: 16,
                     color: AppColors.brandGreenLight,

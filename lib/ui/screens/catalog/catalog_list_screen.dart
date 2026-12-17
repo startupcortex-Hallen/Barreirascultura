@@ -81,7 +81,7 @@ class CatalogListScreen extends StatelessWidget {
     final catalog = context.watch<CatalogProvider>();
     final entries = _entries(catalog);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(_title),
         actions: [

@@ -40,4 +40,26 @@ void main() {
     expect(carnavalPhotos.length, greaterThanOrEqualTo(5));
     expect(carnavalPolos.length, greaterThanOrEqualTo(3));
   });
+
+  test('cobertura por data tem ids unicos, dias e polos validos', () {
+    expect(carnavalCoveragePhotos.length, greaterThanOrEqualTo(6));
+    final ids = carnavalCoveragePhotos.map((photo) => photo.id).toSet();
+    expect(ids.length, carnavalCoveragePhotos.length);
+    for (final photo in carnavalCoveragePhotos) {
+      expect(photo.id, isNotEmpty);
+      expect(photo.image, isNotEmpty);
+      expect(photo.caption, isNotEmpty);
+      expect(carnavalDayByNumber(photo.day), isNotNull);
+      expect(carnavalPoloByName(photo.poloName), isNotNull);
+      expect(carnavalCoveragePhotoById(photo.id), same(photo));
+    }
+    expect(carnavalCoveragePhotoById('nao-existe'), isNull);
+  });
+
+  test('link publico da foto aponta para a rota do QR code', () {
+    expect(
+      carnavalPhotoUrl('abertura-no-circuito-05'),
+      'https://startupcortex-hallen.github.io/Barreirascultura/#/carnaval/foto/abertura-no-circuito-05',
+    );
+  });
 }

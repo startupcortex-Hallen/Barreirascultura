@@ -14,11 +14,7 @@ import '../../widgets/form_scaffold.dart';
 import '../../widgets/image_url_field.dart';
 
 class SpaceFormScreen extends StatefulWidget {
-  const SpaceFormScreen({
-    super.key,
-    this.space,
-    this.adminMode = false,
-  });
+  const SpaceFormScreen({super.key, this.space, this.adminMode = false});
 
   final CulturalSpace? space;
   final bool adminMode;
@@ -51,8 +47,9 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
     _address = TextEditingController(text: space?.address ?? '');
     _neighborhood = TextEditingController(text: space?.neighborhood ?? '');
     _latitude = TextEditingController(text: space?.latitude?.toString() ?? '');
-    _longitude =
-        TextEditingController(text: space?.longitude?.toString() ?? '');
+    _longitude = TextEditingController(
+      text: space?.longitude?.toString() ?? '',
+    );
     _contact = TextEditingController(text: space?.contact ?? '');
     _categoryId = space?.categoryId ?? params['category'];
     _status = space?.status ?? ContentStatus.pending;
@@ -116,7 +113,7 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
       context.pop();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Não foi possível salvar o espaço.'),
           backgroundColor: AppColors.error,
         ),
@@ -127,7 +124,8 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
   @override
   Widget build(BuildContext context) {
     final catalog = context.watch<CatalogProvider>();
-    final saving = context.watch<SubmissionProvider>().saving ||
+    final saving =
+        context.watch<SubmissionProvider>().saving ||
         context.watch<AdminProvider>().saving;
     return FormScreenScaffold(
       title: widget.space == null ? 'Novo espaco' : 'Editar espaco',
@@ -138,7 +136,8 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
       children: [
         const FormSection(
           title: 'Identificação',
-          subtitle: 'Praças, centros culturais, ateliês, pistas e outros lugares',
+          subtitle:
+              'Praças, centros culturais, ateliês, pistas e outros lugares',
           children: [],
         ),
         TextFormField(
@@ -166,10 +165,7 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
         ),
         const FormSection(title: 'Imagem', children: []),
         ImageUrlField(controller: _image, label: 'Imagem do espaço'),
-        const FormSection(
-          title: 'Localização e contato',
-          children: [],
-        ),
+        const FormSection(title: 'Localização e contato', children: []),
         TextFormField(
           controller: _address,
           decoration: formDecoration('Endereço'),
@@ -185,8 +181,9 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
             Expanded(
               child: TextFormField(
                 controller: _latitude,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: formDecoration('Latitude'),
               ),
             ),
@@ -194,8 +191,9 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
             Expanded(
               child: TextFormField(
                 controller: _longitude,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: formDecoration('Longitude'),
               ),
             ),

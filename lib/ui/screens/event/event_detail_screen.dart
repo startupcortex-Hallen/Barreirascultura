@@ -55,7 +55,7 @@ class EventDetailScreen extends StatelessWidget {
     final event = _find(context);
     if (event == null) {
       return Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(title: const Text('Evento')),
         body: const AppEmptyState(
           icon: Icons.event_outlined,
@@ -86,7 +86,7 @@ class EventDetailScreen extends StatelessWidget {
         .toList();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
@@ -166,7 +166,7 @@ class EventDetailScreen extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.place_outlined,
                         size: 16,
                         color: AppColors.hint,

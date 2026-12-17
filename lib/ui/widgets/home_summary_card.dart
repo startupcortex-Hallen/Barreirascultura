@@ -44,10 +44,7 @@ class HomeSummaryCard extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.transparent,
-                        AppColors.overlay,
-                      ],
+                      colors: [Colors.transparent, AppColors.overlay],
                     ),
                   ),
                 ),
@@ -69,7 +66,7 @@ class HomeSummaryCard extends StatelessWidget {
                             ),
                             child: Text(
                               count.toString().padLeft(2, '0'),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.brandBlueDeep,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w900,
@@ -91,14 +88,14 @@ class HomeSummaryCard extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w800,
-                              height: 1.15,
-                              fontSize: 12,
-                            ),
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                          height: 1.15,
+                          fontSize: 12,
+                        ),
                       ),
                       const SizedBox(height: 2),
-                      const Row(
+                      Row(
                         children: [
                           Text(
                             'Abrir',

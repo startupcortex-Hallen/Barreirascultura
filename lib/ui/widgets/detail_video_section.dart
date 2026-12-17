@@ -61,7 +61,7 @@ class _DetailVideoSectionState extends State<DetailVideoSection> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
+              Icon(
                 Icons.ondemand_video_outlined,
                 color: AppColors.brandGreenLight,
               ),

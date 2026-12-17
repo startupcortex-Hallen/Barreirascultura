@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
-
 class StatusChip extends StatelessWidget {
   const StatusChip({super.key, required this.label, required this.color});
 
@@ -42,7 +40,7 @@ class RoleChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return StatusChip(
       label: label.toUpperCase(),
-      color: color ?? AppColors.brandGreenLight,
+      color: color ?? Theme.of(context).colorScheme.secondary,
     );
   }
 }

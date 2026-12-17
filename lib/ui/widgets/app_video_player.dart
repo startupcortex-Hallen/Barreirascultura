@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 import '../../core/helpers/youtube_url.dart';
-import '../../core/theme/app_colors.dart';
 import '../../providers/catalog_provider.dart';
 import 'smart_image.dart';
 
@@ -345,9 +344,9 @@ class _PlayerError extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(
+          Icon(
             Icons.error_outline_rounded,
-            color: AppColors.error,
+            color: Theme.of(context).colorScheme.error,
             size: 30,
           ),
           const SizedBox(height: 8),

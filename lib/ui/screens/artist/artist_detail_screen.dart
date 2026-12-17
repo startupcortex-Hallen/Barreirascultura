@@ -52,7 +52,7 @@ class ArtistDetailScreen extends StatelessWidget {
     final artist = _find(context);
     if (artist == null) {
       return Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(title: const Text('Artista')),
         body: const AppEmptyState(
           icon: Icons.person_outline_rounded,
@@ -103,7 +103,7 @@ class ArtistDetailScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
