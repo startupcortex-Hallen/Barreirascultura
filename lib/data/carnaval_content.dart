@@ -450,42 +450,146 @@ CarnavalPolo? carnavalPoloByName(String name) {
   return null;
 }
 
-const List<CarnavalOpenShop> carnavalOpenShops = [
-  CarnavalOpenShop(
+const List<CarnavalEstablishment> carnavalEstablishments = [
+  CarnavalEstablishment(
+    id: 'lojas-do-centro',
     name: 'Lojas do Centro',
     category: 'Compras',
     description:
         'Moda, presentes e artigos de folia nas vitrines do comércio local.',
-    location: 'Centro Histórico',
+    editorial:
+        'As vitrines do Centro Histórico ganham clima de festa durante o Barreiras Folia. A editoria reúne sugestões de compras para quem quer chegar à folia com look novo, levar lembranças para casa ou encontrar aquele detalhe colorido que combina com o Carnaval.',
+    address: 'Rua Barão de Cotegipe, Centro',
+    neighborhood: 'Centro Histórico',
+    lat: -12.1452,
+    lng: -44.9962,
+    image: carnavalCenterImage,
+    hours: '05 a 10/fev • 09h às 20h',
+    services: ['Pix', 'Cartão', 'Sacolas', 'Provador', 'Vitrine de rua'],
   ),
-  CarnavalOpenShop(
+  CarnavalEstablishment(
+    id: 'artesanato-barreirense',
     name: 'Artesanato Barreirense',
     category: 'Artesanato',
     description: 'Peças, lembranças e trabalhos de artesãos da cidade.',
-    location: 'Centro Histórico',
+    editorial:
+        'Do barro ao tecido, o artesanato de Barreiras conta histórias do oeste baiano. A editoria destaca peças produzidas por artesãos locais, perfeitas para presentear ou guardar como memória do Folia.',
+    address: 'Praça Castro Alves, Centro',
+    neighborhood: 'Centro',
+    lat: -12.1479,
+    lng: -44.9975,
+    image: carnavalCatedralImage,
+    hours: '05 a 10/fev • 10h às 19h',
+    services: ['Pix', 'Dinheiro', 'Encomendas', 'Embalagem para presente'],
   ),
-  CarnavalOpenShop(
+  CarnavalEstablishment(
+    id: 'gastronomia-da-praca',
     name: 'Gastronomia da Praça',
     category: 'Bares & restaurantes',
     description: 'Lanches, refeições e bebidas para curtir a folia.',
-    location: 'Entorno do circuito',
+    editorial:
+        'Entre um cortejo e outro, a gastronomia do entorno do circuito é parada obrigatória. A editoria reúne bares e restaurantes com horário especial para atender foliões antes, durante e depois dos desfiles.',
+    address: 'Praça Landulfo Alves, Centro',
+    neighborhood: 'Entorno do circuito',
+    lat: -12.1441,
+    lng: -44.9953,
+    image: carnavalSecondaryImage,
+    hours: '05 a 10/fev • 11h às 02h',
+    services: [
+      'Pix',
+      'Cartão',
+      'Wi-Fi',
+      'Banheiro',
+      'Delivery',
+      'Pet friendly',
+    ],
   ),
-  CarnavalOpenShop(
+  CarnavalEstablishment(
+    id: 'farmacias-conveniencia',
     name: 'Farmácias & Conveniência',
     category: 'Serviços',
     description: 'Água, protetor solar e itens de última hora para o folião.',
-    location: 'Centro',
+    editorial:
+        'Hidratação e cuidado fazem parte da festa. Serviços de conveniência e farmácias do Centro funcionam em horário especial durante o Carnaval, com itens essenciais para quem vai passar o dia na rua.',
+    address: 'Av. Marechal Deodoro, Centro',
+    neighborhood: 'Centro',
+    lat: -12.1448,
+    lng: -44.9984,
+    image: carnavalCatedralImage,
+    hours: 'Todos os dias • 24h',
+    services: [
+      'Pix',
+      'Cartão',
+      'Entrega rápida',
+      'Protetor solar',
+      'Água gelada',
+    ],
   ),
-  CarnavalOpenShop(
+  CarnavalEstablishment(
+    id: 'cafe-do-cais',
+    name: 'Café do Cais',
+    category: 'Cafeterias',
+    description: 'Café, lanches leves e vista para o Rio Grande.',
+    editorial:
+        'Um respiro à beira do Rio Grande para recarregar as energias. A editoria indica cafeterias e pontos de pausa perto do Cais, com café passado na hora e vista para o fim de tarde de Barreiras.',
+    address: 'Cais do Rio Grande, Centro',
+    neighborhood: 'Cais do Rio Grande',
+    lat: -12.1471,
+    lng: -44.9995,
+    image: carnavalCaisImage,
+    hours: '05 a 10/fev • 08h às 22h',
+    services: ['Wi-Fi', 'Café da manhã', 'Banheiro', 'Cartão', 'Pix'],
+  ),
+  CarnavalEstablishment(
+    id: 'barreiras-cultura-na-rua',
     name: 'Barreiras Cultura na rua',
     category: 'Fotos com QR',
     description:
         'Registro na rua com a logo e QR code para abrir a foto e o destino do evento.',
-    location: 'Centro Histórico',
+    editorial:
+        'A equipe Barreiras Cultura circula pelo Centro Histórico registrando foliões com a marca do acervo. Cada foto recebe um QR code que leva ao registro em alta resolução e ao destino do evento daquele dia.',
+    address: 'Circuito Zé de Hermes, Centro',
+    neighborhood: 'Centro Histórico',
+    lat: -12.1449,
+    lng: -44.9960,
+    image: carnavalHeroImage,
+    hours: '05 a 10/fev • durante a folia',
+    services: [
+      'Fotos com QR',
+      'Download digital',
+      'Impressão na hora',
+      'Pix',
+      'Logo Barreiras Cultura',
+    ],
     tag: 'Na rua',
     featured: true,
   ),
 ];
+
+CarnavalEstablishment? carnavalEstablishmentById(String id) {
+  for (final establishment in carnavalEstablishments) {
+    if (establishment.id == id) return establishment;
+  }
+  return null;
+}
+
+List<CarnavalEstablishment> carnavalEstablishmentsByCategory(String category) {
+  if (category == 'Todos') return carnavalEstablishments;
+  return carnavalEstablishments
+      .where((establishment) => establishment.category == category)
+      .toList();
+}
+
+List<String> get carnavalEstablishmentCategories {
+  final seen = <String>{};
+  final categories = <String>['Todos'];
+  for (final establishment in carnavalEstablishments) {
+    if (seen.add(establishment.category)) {
+      categories.add(establishment.category);
+    }
+  }
+  return categories;
+}
 
 const List<CarnavalSponsor> carnavalSponsors = [
   CarnavalSponsor(

@@ -59,7 +59,7 @@ class _BottomBar extends StatelessWidget {
     const items = [
       (Icons.home_outlined, Icons.home_rounded, 'Inicio'),
       (Icons.explore_outlined, Icons.explore_rounded, 'Explorar'),
-      (Icons.map_outlined, Icons.map_rounded, 'Mapa'),
+      (Icons.storefront_outlined, Icons.storefront_rounded, 'Comércio'),
       (Icons.video_library_outlined, Icons.video_library_rounded, 'Acervo'),
       (Icons.person_outline_rounded, Icons.person_rounded, 'Perfil'),
     ];

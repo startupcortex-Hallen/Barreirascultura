@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../../core/helpers/photo_download.dart';
 import '../../../core/helpers/safe_url.dart';
 import '../../../core/theme/carnaval_colors.dart';
 import '../../../data/carnaval_content.dart';
@@ -59,6 +60,24 @@ class _CarnavalPhotoScreenState extends State<CarnavalPhotoScreen> {
     ).showSnackBar(const SnackBar(content: Text('Link da foto copiado.')));
   }
 
+  Future<void> _downloadPhoto() async {
+    final photo = carnavalCoveragePhotoById(widget.photoId);
+    if (photo == null) return;
+    final result = await PhotoDownload.download(
+      url: photo.image,
+      fileName: '${photo.id}.jpg',
+    );
+    if (!mounted) return;
+    final message = switch (result) {
+      'downloaded' => 'Foto baixada.',
+      'opened' => 'Imagem aberta para salvar.',
+      _ => 'Não foi possível baixar a foto agora.',
+    };
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final photo = carnavalCoveragePhotoById(widget.photoId);
@@ -98,6 +117,11 @@ class _CarnavalPhotoScreenState extends State<CarnavalPhotoScreen> {
             ),
           ),
           actions: [
+            IconButton(
+              tooltip: 'Baixar foto',
+              onPressed: _downloadPhoto,
+              icon: const Icon(Icons.download_rounded),
+            ),
             IconButton(
               tooltip: 'Copiar link',
               onPressed: _copyLink,
@@ -169,7 +193,14 @@ class _CarnavalPhotoScreenState extends State<CarnavalPhotoScreen> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 22),
+                      const SizedBox(height: 18),
+                      CarnavalGradientButton(
+                        label: 'Baixar foto em alta resolução',
+                        icon: Icons.download_rounded,
+                        expand: true,
+                        onPressed: _downloadPhoto,
+                      ),
+                      const SizedBox(height: 18),
                       if (polo != null) ...[
                         _PoloDestinationCard(
                           polo: polo,
@@ -298,7 +329,7 @@ class _PhotoHero extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(24),
       child: AspectRatio(
-        aspectRatio: 4 / 5,
+        aspectRatio: 16 / 10,
         child: Stack(
           fit: StackFit.expand,
           children: [

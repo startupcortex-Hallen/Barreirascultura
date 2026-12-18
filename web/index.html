@@ -88,11 +88,12 @@
       --bc-splash-c: #100514;
       --bc-splash-border: rgba(255, 255, 255, 0.14);
       --bc-splash-shadow: rgba(0, 0, 0, 0.45);
-      --bc-splash-sub: #5E5266;
-      --bc-hint: #8A5A00;
-      --bc-spinner-track: rgba(255, 46, 136, 0.18);
-      --bc-spinner: #FF2E88;
-      --bc-splash-card: #FFFFFF;
+      --bc-splash-sub: #C4B1D0;
+      --bc-hint: #FFD23F;
+      --bc-spinner-track: rgba(255, 210, 63, 0.18);
+      --bc-spinner: #FFD23F;
+      --bc-splash-card: rgba(20, 6, 27, 0.9);
+      --bc-splash-title: #FFFFFF;
     }
 
     html[data-theme="classic"] {
@@ -109,6 +110,7 @@
       --bc-spinner-track: rgba(30, 136, 229, 0.18);
       --bc-spinner: #1E88E5;
       --bc-splash-card: #FFFFFF;
+      --bc-splash-title: #0D47A1;
     }
 
     html, body {
@@ -195,16 +197,28 @@
     }
 
     .splash-logo {
-      display: block;
       width: min(100%, 280px);
       height: auto;
       margin: 0 auto 20px;
     }
 
+    .splash-logo-carnaval,
+    .splash-logo-classic {
+      display: none;
+    }
+
+    html[data-theme="carnaval"] .splash-logo-carnaval {
+      display: block;
+    }
+
+    html[data-theme="classic"] .splash-logo-classic {
+      display: block;
+    }
+
     .splash-title {
       display: none;
       margin: 0 0 18px;
-      color: #0D47A1;
+      color: var(--bc-splash-title);
       font-size: 18px;
       font-weight: 900;
       letter-spacing: 1.4px;
@@ -261,7 +275,13 @@
   <div id="splash" role="status" aria-live="polite" aria-label="Carregando Barreiras Cultura">
     <div class="splash-card">
       <img
-        class="splash-logo"
+        class="splash-logo splash-logo-carnaval"
+        src="assets/assets/branding/logo_wordmark_carnaval.png"
+        alt="Barreiras Cultura"
+        onerror="this.style.display='none'; document.getElementById('splash-title').style.display='block';"
+      >
+      <img
+        class="splash-logo splash-logo-classic"
         src="assets/assets/branding/logo_wordmark.png"
         alt="Barreiras Cultura"
         onerror="this.style.display='none'; document.getElementById('splash-title').style.display='block';"

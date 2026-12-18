@@ -2,12 +2,15 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/config/carnaval_config.dart';
+import '../../../core/helpers/photo_download.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/carnaval_colors.dart';
 import '../../../data/carnaval_content.dart';
 import '../../../models/carnaval.dart';
+import '../../../providers/navigation_provider.dart';
 import '../smart_image.dart';
 import 'carnaval_ui.dart';
 
@@ -79,18 +82,18 @@ class _CarnavalHomeSectionState extends State<CarnavalHomeSection>
             title: 'Comércio na folia',
             subtitle:
                 'Lojas e serviços do Centro Histórico com horário especial durante o Carnaval.',
-            actionLabel: 'Polos',
-            onAction: () => context.push('/carnaval?secao=polos'),
+            actionLabel: 'Editoria',
+            onAction: () => context.read<NavigationProvider>().goToTab(2),
           ),
           SizedBox(
             height: 142,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 2),
-              itemCount: carnavalOpenShops.length,
+              itemCount: carnavalEstablishments.length,
               separatorBuilder: (_, _) => const SizedBox(width: 10),
               itemBuilder: (context, index) =>
-                  _ShopCard(shop: carnavalOpenShops[index], index: index),
+                  _ShopCard(shop: carnavalEstablishments[index], index: index),
             ),
           ),
           Padding(
@@ -126,7 +129,7 @@ class _CarnavalHomeSectionState extends State<CarnavalHomeSection>
             onAction: () => context.push('/carnaval?secao=fotos'),
           ),
           SizedBox(
-            height: 188,
+            height: 134,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 2),
@@ -947,7 +950,7 @@ class _AttractionCard extends StatelessWidget {
 class _ShopCard extends StatelessWidget {
   const _ShopCard({required this.shop, required this.index});
 
-  final CarnavalOpenShop shop;
+  final CarnavalEstablishment shop;
   final int index;
 
   static const _icons = [
@@ -977,9 +980,7 @@ class _ShopCard extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
-          onTap: shop.featured
-              ? () => context.push('/carnaval?secao=fotos')
-              : null,
+          onTap: () => context.push('/carnaval/estabelecimento/${shop.id}'),
           child: Ink(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
@@ -1106,11 +1107,28 @@ class _CoverageMiniCard extends StatelessWidget {
 
   final CarnavalCoveragePhoto photo;
 
+  Future<void> _download(BuildContext context) async {
+    final result = await PhotoDownload.download(
+      url: photo.image,
+      fileName: '${photo.id}.jpg',
+    );
+    if (!context.mounted) return;
+    final message = switch (result) {
+      'downloaded' => 'Foto baixada.',
+      'opened' => 'Imagem aberta para salvar.',
+      _ => 'Não foi possível baixar a foto agora.',
+    };
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final day = carnavalDayByNumber(photo.day);
     return SizedBox(
-      width: 146,
+      width: 212,
+      height: 132,
       child: Material(
         color: Colors.transparent,
         child: InkWell(
@@ -1147,37 +1165,31 @@ class _CoverageMiniCard extends StatelessWidget {
                           Color(0x00000000),
                           Color(0xE6100514),
                         ],
-                        stops: [0, 0.4, 1],
+                        stops: [0, 0.42, 1],
                       ),
                     ),
                   ),
                   const Positioned(
-                    top: 9,
-                    left: 9,
-                    child: CarnavalBrandStamp(height: 10),
+                    top: 8,
+                    left: 8,
+                    child: CarnavalBrandStamp(height: 9),
                   ),
                   Positioned(
-                    top: 9,
-                    right: 9,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 7,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: CarnavalColors.ink.withValues(alpha: 0.62),
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.18),
-                        ),
-                      ),
-                      child: Text(
-                        '${day?.weekday ?? ''} ${photo.day.toString().padLeft(2, '0')} FEV',
-                        style: const TextStyle(
-                          color: CarnavalColors.gold,
-                          fontSize: 7,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 0.4,
+                    top: 6,
+                    right: 6,
+                    child: Material(
+                      color: CarnavalColors.ink.withValues(alpha: 0.62),
+                      shape: const CircleBorder(),
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: () => _download(context),
+                        child: const Padding(
+                          padding: EdgeInsets.all(6),
+                          child: Icon(
+                            Icons.download_rounded,
+                            color: Colors.white,
+                            size: 14,
+                          ),
                         ),
                       ),
                     ),
@@ -1185,47 +1197,56 @@ class _CoverageMiniCard extends StatelessWidget {
                   Positioned(
                     left: 10,
                     right: 10,
-                    bottom: 10,
+                    bottom: 9,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
+                          '${day?.weekday ?? ''} ${photo.day.toString().padLeft(2, '0')} FEV • ${photo.poloName}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: CarnavalColors.gold,
+                            fontSize: 7,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
                           photo.title,
-                          maxLines: 2,
+                          maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 11,
+                            fontSize: 11.5,
                             fontWeight: FontWeight.w900,
-                            height: 1.12,
+                            height: 1.1,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 3),
                         Row(
                           children: [
                             const Icon(
                               Icons.qr_code_2_rounded,
                               color: CarnavalColors.gold,
-                              size: 12,
+                              size: 11,
                             ),
                             const SizedBox(width: 4),
-                            Expanded(
-                              child: Text(
-                                'Ver foto e QR',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.82),
-                                  fontSize: 8,
-                                  fontWeight: FontWeight.w800,
-                                ),
+                            Text(
+                              'Ver foto e QR',
+                              style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.8),
+                                fontSize: 7.5,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
+                            const Spacer(),
                             Icon(
                               Icons.arrow_forward_rounded,
                               color: Colors.white.withValues(alpha: 0.7),
-                              size: 11,
+                              size: 10,
                             ),
                           ],
                         ),
@@ -1343,62 +1364,74 @@ class _SponsorCtaCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: 196,
-      child: Container(
-        padding: const EdgeInsets.all(11),
-        decoration: BoxDecoration(
-          color: CarnavalColors.gold.withValues(alpha: 0.08),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: CarnavalColors.gold.withValues(alpha: 0.42),
-          ),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: CarnavalColors.gold.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(11),
-                border: Border.all(
-                  color: CarnavalColors.gold.withValues(alpha: 0.4),
+          onTap: () => context.push('/carnaval/anuncie'),
+          child: Ink(
+            padding: const EdgeInsets.all(11),
+            decoration: BoxDecoration(
+              color: CarnavalColors.gold.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: CarnavalColors.gold.withValues(alpha: 0.42),
+              ),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: CarnavalColors.gold.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(11),
+                    border: Border.all(
+                      color: CarnavalColors.gold.withValues(alpha: 0.4),
+                    ),
+                  ),
+                  child: const Icon(
+                    Icons.add_business_rounded,
+                    color: CarnavalColors.gold,
+                    size: 18,
+                  ),
                 ),
-              ),
-              child: const Icon(
-                Icons.add_business_rounded,
-                color: CarnavalColors.gold,
-                size: 18,
-              ),
-            ),
-            const SizedBox(width: 9),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Sua marca aqui',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: AppColors.primaryText,
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w900,
-                    ),
+                const SizedBox(width: 9),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Sua marca aqui',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppColors.primaryText,
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Compre destaque',
+                        style: TextStyle(
+                          color: AppColors.secondaryText,
+                          fontSize: 8,
+                          height: 1.3,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Patrocine a folia',
-                    style: TextStyle(
-                      color: AppColors.secondaryText,
-                      fontSize: 8,
-                      height: 1.3,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: CarnavalColors.gold,
+                  size: 16,
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

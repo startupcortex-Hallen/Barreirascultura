@@ -87,6 +87,42 @@ class CarnavalBrandStamp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final carnaval = Theme.of(context).brightness == Brightness.dark;
+    if (carnaval) {
+      return Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: height * 0.32,
+          vertical: height * 0.2,
+        ),
+        decoration: BoxDecoration(
+          color: CarnavalColors.ink.withValues(alpha: 0.74),
+          borderRadius: BorderRadius.circular(height * 0.34),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+          boxShadow: [
+            BoxShadow(
+              color: CarnavalColors.magenta.withValues(alpha: 0.28),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Image.asset(
+          'assets/branding/logo_wordmark_carnaval.png',
+          height: height * 1.25,
+          fit: BoxFit.contain,
+          semanticLabel: 'Barreiras Cultura',
+          errorBuilder: (_, _, _) => Text(
+            'BARREIRAS CULTURA',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: height * 0.5,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 0.6,
+            ),
+          ),
+        ),
+      );
+    }
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: height * 0.36,
@@ -107,6 +143,7 @@ class CarnavalBrandStamp extends StatelessWidget {
         'assets/branding/logo_wordmark.png',
         height: height,
         fit: BoxFit.contain,
+        semanticLabel: 'Barreiras Cultura',
         errorBuilder: (_, _, _) => Text(
           'BARREIRAS CULTURA',
           style: TextStyle(

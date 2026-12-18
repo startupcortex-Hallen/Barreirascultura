@@ -104,22 +104,45 @@ class CarnavalCoveragePhoto {
   bool get isAsset => !image.startsWith('http');
 }
 
-class CarnavalOpenShop {
-  const CarnavalOpenShop({
+class CarnavalEstablishment {
+  const CarnavalEstablishment({
+    required this.id,
     required this.name,
     required this.category,
     required this.description,
-    required this.location,
+    required this.editorial,
+    required this.address,
+    required this.neighborhood,
+    required this.lat,
+    required this.lng,
+    required this.image,
+    required this.hours,
+    required this.services,
     this.tag = 'Aberto',
     this.featured = false,
   });
 
+  final String id;
   final String name;
   final String category;
   final String description;
-  final String location;
+  final String editorial;
+  final String address;
+  final String neighborhood;
+  final double lat;
+  final double lng;
+  final String image;
+  final String hours;
+  final List<String> services;
   final String tag;
   final bool featured;
+
+  String get location => '$neighborhood • Barreiras';
+  bool get hasPhotoService => services.any(
+    (service) =>
+        service.toLowerCase().contains('foto') ||
+        service.toLowerCase().contains('qr'),
+  );
 }
 
 class CarnavalSponsor {

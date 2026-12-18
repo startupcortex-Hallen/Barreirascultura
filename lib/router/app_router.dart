@@ -27,6 +27,8 @@ import '../ui/screens/contribution/media_form_screen.dart';
 import '../ui/screens/contribution/project_form_screen.dart';
 import '../ui/screens/contribution/space_form_screen.dart';
 import '../ui/screens/entity/entity_detail_screen.dart';
+import '../ui/screens/establishment/establishment_detail_screen.dart';
+import '../ui/screens/establishment/establishment_purchase_screen.dart';
 import '../ui/screens/event/event_detail_screen.dart';
 import '../ui/screens/errors/route_not_found_screen.dart';
 import '../ui/screens/event/event_route_screen.dart';
@@ -88,6 +90,19 @@ class AppRouter {
           path: '/carnaval/foto/:id',
           builder: (context, state) =>
               CarnavalPhotoScreen(photoId: state.pathParameters['id'] ?? ''),
+        ),
+        GoRoute(
+          path: '/carnaval/estabelecimento/:id',
+          builder: (context, state) => EstablishmentDetailScreen(
+            establishmentId: state.pathParameters['id'] ?? '',
+          ),
+        ),
+        GoRoute(
+          path: '/carnaval/anuncie',
+          builder: (context, state) => EstablishmentPurchaseScreen(
+            initialName: state.uri.queryParameters['nome'],
+            initialCategory: state.uri.queryParameters['categoria'],
+          ),
         ),
         GoRoute(
           path: '/login',
