@@ -20,47 +20,70 @@ class ThemeToggleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isCarnaval = context.select<ThemeProvider, bool>(
-      (provider) => provider.isCarnaval,
-    );
-    return IconButton(
-      tooltip: 'Tema do app',
-      onPressed: () => showThemeModeSheet(context),
-      icon: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 260),
-        switchInCurve: Curves.easeOutBack,
-        switchOutCurve: Curves.easeIn,
-        transitionBuilder: (child, animation) => ScaleTransition(
-          scale: animation,
-          child: FadeTransition(opacity: animation, child: child),
-        ),
-        child: isCarnaval
-            ? Container(
-                key: const ValueKey('carnaval'),
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: CarnavalColors.carnival,
-                  boxShadow: [
-                    BoxShadow(
-                      color: CarnavalColors.magenta.withValues(alpha: 0.5),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  Icons.auto_awesome_rounded,
-                  color: Colors.white,
-                  size: 16,
-                ),
-              )
-            : const Icon(
-                Icons.palette_outlined,
-                key: ValueKey('classico'),
-                color: Colors.white,
+    final provider = context.watch<ThemeProvider>();
+    final isCarnaval = provider.isCarnaval;
+    return Tooltip(
+      message: isCarnaval
+          ? 'Voltar ao tema clássico'
+          : 'Ativar o tema Carnaval',
+      child: Material(
+        color: Colors.white.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(999),
+        child: InkWell(
+          onTap: () => provider.toggle(),
+          borderRadius: BorderRadius.circular(999),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 240),
+            curve: Curves.easeOutCubic,
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(
+                color: isCarnaval
+                    ? CarnavalColors.gold.withValues(alpha: 0.45)
+                    : Colors.white.withValues(alpha: 0.24),
               ),
+              gradient: isCarnaval
+                  ? null
+                  : const LinearGradient(
+                      colors: [Color(0x33FFFFFF), Color(0x14FFFFFF)],
+                    ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  transitionBuilder: (child, animation) => RotationTransition(
+                    turns: Tween<double>(
+                      begin: 0.85,
+                      end: 1,
+                    ).animate(animation),
+                    child: FadeTransition(opacity: animation, child: child),
+                  ),
+                  child: Icon(
+                    isCarnaval
+                        ? Icons.palette_outlined
+                        : Icons.celebration_rounded,
+                    key: ValueKey(isCarnaval),
+                    size: 14,
+                    color: isCarnaval ? CarnavalColors.gold : Colors.white,
+                  ),
+                ),
+                const SizedBox(width: 5),
+                Text(
+                  isCarnaval ? 'Clássico' : 'Carnaval',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.3,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -208,13 +231,13 @@ class _ThemeModeSheet extends StatelessWidget {
             ),
             const SizedBox(height: 18),
             _ThemeOptionCard(
-              mode: AppThemeMode.classic,
-              selected: provider.mode == AppThemeMode.classic,
+              mode: AppThemeMode.carnaval,
+              selected: provider.mode == AppThemeMode.carnaval,
             ),
             const SizedBox(height: 10),
             _ThemeOptionCard(
-              mode: AppThemeMode.carnaval,
-              selected: provider.mode == AppThemeMode.carnaval,
+              mode: AppThemeMode.classic,
+              selected: provider.mode == AppThemeMode.classic,
             ),
             const SizedBox(height: 12),
             Row(

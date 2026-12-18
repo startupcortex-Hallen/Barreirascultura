@@ -14,7 +14,7 @@ import '../../../providers/navigation_provider.dart';
 import '../../widgets/animated_card_entry.dart';
 import '../../widgets/app_brand_bar.dart';
 import '../../widgets/app_states.dart';
-import '../../widgets/carnaval/carnaval_home_card.dart';
+import '../../widgets/carnaval/carnaval_home_section.dart';
 import '../../widgets/category_card.dart';
 import '../../widgets/content_card.dart';
 import '../../widgets/hero_carousel.dart';
@@ -133,9 +133,7 @@ class _HomeScreenState extends State<HomeScreen> {
       physics: const AlwaysScrollableScrollPhysics(),
       slivers: [
         if (CarnavalConfig.homeVisibleAt(DateTime.now()))
-          SliverToBoxAdapter(
-            child: CarnavalHomeCard(onTap: () => context.go('/carnaval')),
-          ),
+          const SliverToBoxAdapter(child: CarnavalHomeSection()),
         if (banners.isNotEmpty)
           SliverToBoxAdapter(
             child: Padding(

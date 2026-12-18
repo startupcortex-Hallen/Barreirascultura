@@ -104,6 +104,31 @@ class CarnavalCoveragePhoto {
   bool get isAsset => !image.startsWith('http');
 }
 
+class CarnavalOpenShop {
+  const CarnavalOpenShop({
+    required this.name,
+    required this.category,
+    required this.description,
+    required this.location,
+    this.tag = 'Aberto',
+    this.featured = false,
+  });
+
+  final String name;
+  final String category;
+  final String description;
+  final String location;
+  final String tag;
+  final bool featured;
+}
+
+class CarnavalSponsor {
+  const CarnavalSponsor({required this.name, required this.role});
+
+  final String name;
+  final String role;
+}
+
 class CarnavalPolo {
   const CarnavalPolo({
     required this.name,

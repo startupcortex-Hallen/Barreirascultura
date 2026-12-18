@@ -81,6 +81,7 @@ class AppRouter {
           path: '/carnaval',
           builder: (context, state) => CarnavalScreen(
             initialDay: int.tryParse(state.uri.queryParameters['dia'] ?? ''),
+            initialSection: state.uri.queryParameters['secao'],
           ),
         ),
         GoRoute(

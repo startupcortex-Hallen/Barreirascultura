@@ -23,7 +23,7 @@ import 'router/app_router.dart';
 import 'ui/widgets/carnaval/carnival_ambience.dart';
 
 class App extends StatelessWidget {
-  const App({super.key, this.initialThemeMode = AppThemeMode.classic});
+  const App({super.key, this.initialThemeMode = AppThemeMode.carnaval});
 
   final AppThemeMode initialThemeMode;
 

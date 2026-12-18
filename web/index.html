@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="carnaval">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -22,8 +22,8 @@
   <meta name="description" content="Acervo cultural vivo de Barreiras-BA: entidades, artistas, projetos, espaços, eventos e mídias da cultura barreirense.">
   <meta name="keywords" content="Barreiras, Bahia, cultura, artistas, entidades, projetos, eventos, acervo cultural, oeste baiano">
   <meta name="author" content="Barreiras Cultura">
-  <meta name="theme-color" content="#0D47A1">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#100514">
+  <meta name="color-scheme" content="dark">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://startupcortex-hallen.github.io/Barreirascultura/">
 
@@ -56,25 +56,81 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+  <script>
+    (function () {
+      var saved = null;
+      try {
+        var raw = window.localStorage.getItem('flutter.app_theme_mode_v2');
+        if (raw) {
+          try {
+            saved = JSON.parse(raw);
+          } catch (e) {
+            saved = raw;
+          }
+        }
+      } catch (e) {}
+      var classic = saved === 'classic';
+      document.documentElement.setAttribute('data-theme', classic ? 'classic' : 'carnaval');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', classic ? '#0D47A1' : '#100514');
+      var scheme = document.querySelector('meta[name="color-scheme"]');
+      if (scheme) scheme.setAttribute('content', classic ? 'light' : 'dark');
+    })();
+  </script>
+
   <style>
+    :root {
+      --bc-bg: #100514;
+      --bc-text: #FFF8EE;
+      --bc-splash-glow: rgba(255, 46, 136, 0.22);
+      --bc-splash-a: #2B0C3A;
+      --bc-splash-b: #14061B;
+      --bc-splash-c: #100514;
+      --bc-splash-border: rgba(255, 255, 255, 0.14);
+      --bc-splash-shadow: rgba(0, 0, 0, 0.45);
+      --bc-splash-sub: #5E5266;
+      --bc-hint: #8A5A00;
+      --bc-spinner-track: rgba(255, 46, 136, 0.18);
+      --bc-spinner: #FF2E88;
+      --bc-splash-card: #FFFFFF;
+    }
+
+    html[data-theme="classic"] {
+      --bc-bg: #0D47A1;
+      --bc-text: #11263D;
+      --bc-splash-glow: rgba(30, 136, 229, 0.14);
+      --bc-splash-a: #F8FAFD;
+      --bc-splash-b: #EAF2FB;
+      --bc-splash-c: #DDEAF8;
+      --bc-splash-border: rgba(13, 71, 161, 0.12);
+      --bc-splash-shadow: rgba(13, 71, 161, 0.18);
+      --bc-splash-sub: #5B6B7C;
+      --bc-hint: #8A5A00;
+      --bc-spinner-track: rgba(30, 136, 229, 0.18);
+      --bc-spinner: #1E88E5;
+      --bc-splash-card: #FFFFFF;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
       min-height: 100%;
-      background-color: #0D47A1;
+      background-color: var(--bc-bg);
       overscroll-behavior: none;
     }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #11263D;
+      color: var(--bc-text);
       -webkit-font-smoothing: antialiased;
     }
 
     /* Safari 26+ (iOS) tinta a barra de status e a barra de URL lendo o
-       background-color de elementos fixos junto as bordas da viewport. */
+       background-color de elementos fixos junto as bordas da viewport.
+       O data-theme (definido aqui e pelo Flutter) mantem as duas barras
+       seguindo o tema ativo. */
     .safari-tint-top,
     .safari-tint-bottom {
       position: fixed;
@@ -83,7 +139,7 @@
       height: 12px;
       margin: 0;
       padding: 0;
-      background-color: #0D47A1;
+      background-color: var(--bc-bg);
       pointer-events: none;
       z-index: 2147483647;
       display: none;
@@ -115,8 +171,8 @@
       justify-content: center;
       padding: 24px;
       background:
-        radial-gradient(circle at 50% 35%, rgba(30, 136, 229, 0.14), transparent 55%),
-        linear-gradient(160deg, #F8FAFD 0%, #EAF2FB 55%, #DDEAF8 100%);
+        radial-gradient(circle at 50% 35%, var(--bc-splash-glow), transparent 55%),
+        linear-gradient(160deg, var(--bc-splash-a) 0%, var(--bc-splash-b) 55%, var(--bc-splash-c) 100%);
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
@@ -130,10 +186,12 @@
       width: min(82vw, 330px);
       padding: 30px 28px 26px;
       text-align: center;
-      background: #FFFFFF;
-      border: 1px solid rgba(13, 71, 161, 0.12);
+      background: var(--bc-splash-card);
+      border: 1px solid var(--bc-splash-border);
       border-radius: 26px;
-      box-shadow: 0 22px 60px rgba(13, 71, 161, 0.18);
+      box-shadow: 0 22px 60px var(--bc-splash-shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .splash-logo {
@@ -156,15 +214,15 @@
       width: 34px;
       height: 34px;
       margin: 0 auto 16px;
-      border: 3px solid rgba(30, 136, 229, 0.18);
-      border-top-color: #1E88E5;
+      border: 3px solid var(--bc-spinner-track);
+      border-top-color: var(--bc-spinner);
       border-radius: 50%;
       animation: splash-spin 0.85s linear infinite;
     }
 
     .splash-sub {
       display: block;
-      color: #5B6B7C;
+      color: var(--bc-splash-sub);
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.3px;
@@ -173,7 +231,7 @@
     .splash-hint {
       display: none;
       margin-top: 12px;
-      color: #8A5A00;
+      color: var(--bc-hint);
       font-size: 11px;
       line-height: 1.4;
     }
@@ -190,7 +248,7 @@
     noscript {
       display: block;
       padding: 24px;
-      color: #11263D;
+      color: var(--bc-text);
       text-align: center;
       font-size: 14px;
       line-height: 1.6;

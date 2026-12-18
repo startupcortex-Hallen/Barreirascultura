@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/helpers/browser_chrome.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 
@@ -23,12 +24,12 @@ enum AppThemeMode {
 }
 
 class ThemeProvider extends ChangeNotifier {
-  ThemeProvider({AppThemeMode initialMode = AppThemeMode.classic})
+  ThemeProvider({AppThemeMode initialMode = AppThemeMode.carnaval})
     : _mode = initialMode {
-    AppColors.use(_mode.palette);
+    _apply();
   }
 
-  static const _prefsKey = 'app_theme_mode';
+  static const prefsKey = 'app_theme_mode_v2';
 
   AppThemeMode _mode;
 
@@ -38,25 +39,39 @@ class ThemeProvider extends ChangeNotifier {
 
   ThemeData get theme => _mode.theme;
 
+  void _apply() {
+    final palette = _mode.palette;
+    AppColors.use(palette);
+    BrowserChrome.apply(
+      colorHex: _hex(palette.brandBlueDeep),
+      dark: palette.isCarnaval,
+    );
+  }
+
+  static String _hex(Color color) {
+    final rgb = color.toARGB32() & 0xFFFFFF;
+    return '#${rgb.toRadixString(16).padLeft(6, '0').toUpperCase()}';
+  }
+
   static Future<AppThemeMode> readSavedMode() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final saved = prefs.getString(_prefsKey);
-      if (saved == AppThemeMode.carnaval.name) return AppThemeMode.carnaval;
+      final saved = prefs.getString(prefsKey);
+      if (saved == AppThemeMode.classic.name) return AppThemeMode.classic;
     } catch (error) {
       debugPrint('Falha ao ler tema salvo: $error');
     }
-    return AppThemeMode.classic;
+    return AppThemeMode.carnaval;
   }
 
   Future<void> setMode(AppThemeMode mode) async {
     if (mode == _mode) return;
     _mode = mode;
-    AppColors.use(_mode.palette);
+    _apply();
     notifyListeners();
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_prefsKey, mode.name);
+      await prefs.setString(prefsKey, mode.name);
     } catch (error) {
       debugPrint('Falha ao salvar tema: $error');
     }

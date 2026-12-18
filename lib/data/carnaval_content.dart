@@ -450,6 +450,52 @@ CarnavalPolo? carnavalPoloByName(String name) {
   return null;
 }
 
+const List<CarnavalOpenShop> carnavalOpenShops = [
+  CarnavalOpenShop(
+    name: 'Lojas do Centro',
+    category: 'Compras',
+    description:
+        'Moda, presentes e artigos de folia nas vitrines do comércio local.',
+    location: 'Centro Histórico',
+  ),
+  CarnavalOpenShop(
+    name: 'Artesanato Barreirense',
+    category: 'Artesanato',
+    description: 'Peças, lembranças e trabalhos de artesãos da cidade.',
+    location: 'Centro Histórico',
+  ),
+  CarnavalOpenShop(
+    name: 'Gastronomia da Praça',
+    category: 'Bares & restaurantes',
+    description: 'Lanches, refeições e bebidas para curtir a folia.',
+    location: 'Entorno do circuito',
+  ),
+  CarnavalOpenShop(
+    name: 'Farmácias & Conveniência',
+    category: 'Serviços',
+    description: 'Água, protetor solar e itens de última hora para o folião.',
+    location: 'Centro',
+  ),
+  CarnavalOpenShop(
+    name: 'Barreiras Cultura na rua',
+    category: 'Fotos com QR',
+    description:
+        'Registro na rua com a logo e QR code para abrir a foto e o destino do evento.',
+    location: 'Centro Histórico',
+    tag: 'Na rua',
+    featured: true,
+  ),
+];
+
+const List<CarnavalSponsor> carnavalSponsors = [
+  CarnavalSponsor(
+    name: 'Barreiras Cultura',
+    role: 'Realização & cobertura com QR',
+  ),
+  CarnavalSponsor(name: 'Prefeitura de Barreiras', role: 'Apoio institucional'),
+  CarnavalSponsor(name: 'Carnaval Cultural', role: 'Programação e blocos'),
+];
+
 const String carnavalTributeTitle = 'Memória do Folia';
 const String carnavalTributeName = 'Bené Setenta';
 const String carnavalTributeText =

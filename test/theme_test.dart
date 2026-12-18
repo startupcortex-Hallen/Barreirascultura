@@ -7,40 +7,46 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
-    AppColors.use(AppPalette.classic);
+    AppColors.use(AppPalette.carnaval);
   });
 
   tearDown(() {
-    AppColors.use(AppPalette.classic);
+    AppColors.use(AppPalette.carnaval);
   });
 
-  test(
-    'tema padrao e classico e troca para carnaval aplica a paleta global',
-    () async {
-      final provider = ThemeProvider();
-      expect(provider.mode, AppThemeMode.classic);
-      expect(provider.isCarnaval, isFalse);
-      expect(AppColors.background, AppPalette.classic.background);
-      expect(AppColors.primary, AppPalette.classic.primary);
+  test('tema padrao e carnaval e o botao alterna para o classico', () async {
+    final provider = ThemeProvider();
+    expect(provider.mode, AppThemeMode.carnaval);
+    expect(provider.isCarnaval, isTrue);
+    expect(AppColors.palette, same(AppPalette.carnaval));
+    expect(AppColors.background, AppPalette.carnaval.background);
+    expect(AppColors.primary, AppPalette.carnaval.primary);
 
-      await provider.setMode(AppThemeMode.carnaval);
-      expect(provider.isCarnaval, isTrue);
-      expect(AppColors.palette, same(AppPalette.carnaval));
-      expect(AppColors.background, AppPalette.carnaval.background);
-      expect(AppColors.primary, AppPalette.carnaval.primary);
+    await provider.setMode(AppThemeMode.classic);
+    expect(provider.isCarnaval, isFalse);
+    expect(AppColors.palette, same(AppPalette.classic));
+    expect(AppColors.background, AppPalette.classic.background);
+    expect(AppColors.primary, AppPalette.classic.primary);
 
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString('app_theme_mode'), 'carnaval');
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(ThemeProvider.prefsKey), 'classic');
 
-      await provider.toggle();
-      expect(provider.mode, AppThemeMode.classic);
-      expect(AppColors.palette, same(AppPalette.classic));
-      provider.dispose();
-    },
-  );
+    await provider.toggle();
+    expect(provider.mode, AppThemeMode.carnaval);
+    expect(AppColors.palette, same(AppPalette.carnaval));
+    provider.dispose();
+  });
 
   test('restaura o tema salvo no aparelho', () async {
-    SharedPreferences.setMockInitialValues({'app_theme_mode': 'carnaval'});
+    SharedPreferences.setMockInitialValues({ThemeProvider.prefsKey: 'classic'});
+    expect(await ThemeProvider.readSavedMode(), AppThemeMode.classic);
+
+    SharedPreferences.setMockInitialValues({
+      ThemeProvider.prefsKey: 'carnaval',
+    });
+    expect(await ThemeProvider.readSavedMode(), AppThemeMode.carnaval);
+
+    SharedPreferences.setMockInitialValues({});
     expect(await ThemeProvider.readSavedMode(), AppThemeMode.carnaval);
   });
 

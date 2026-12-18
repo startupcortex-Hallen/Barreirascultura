@@ -18,9 +18,10 @@ import '../../widgets/carnaval/carnaval_ui.dart';
 import '../../widgets/smart_image.dart';
 
 class CarnavalScreen extends StatefulWidget {
-  const CarnavalScreen({super.key, this.initialDay});
+  const CarnavalScreen({super.key, this.initialDay, this.initialSection});
 
   final int? initialDay;
+  final String? initialSection;
 
   @override
   State<CarnavalScreen> createState() => _CarnavalScreenState();
@@ -47,6 +48,18 @@ class _CarnavalScreenState extends State<CarnavalScreen>
       vsync: this,
       duration: const Duration(seconds: 14),
     )..repeat();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final key = switch (widget.initialSection) {
+        'programacao' => _scheduleKey,
+        'blocos' => _blocksKey,
+        'fotos' || 'cobertura' => _coverageKey,
+        'acervo' => _galleryKey,
+        'polos' => _polosKey,
+        _ => null,
+      };
+      if (key != null) _scrollTo(key);
+    });
   }
 
   void _handleScroll() {
